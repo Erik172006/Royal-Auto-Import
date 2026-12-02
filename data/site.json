@@ -114,7 +114,7 @@
    "seats": 5,
    "color": "#e9e7e1",
    "src": "https://data.carnewschina.com/database/byd/byd-song-plus-dm-i/2025",
-   "visible": true,
+   "visible": false,
    "featured": false,
    "price": "",
    "note": {
