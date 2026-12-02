@@ -10,21 +10,34 @@
 <script src="admin.js" defer></script>
 </head>
 <body>
-<header><b>Website admin</b>
- <nav><a href="#cars" data-nav="cars">Cars</a><a href="#company" data-nav="company">Company details</a><a href="#texts/hy" data-nav="texts">Page texts</a><a href="#history" data-nav="history">History</a><a href="../" target="_blank" rel="noopener">View website ↗</a><a href="#help" data-nav="help">Sign out</a></nav></header>
-<main>
- <div id="msg" aria-live="polite"></div>
- <section id="login" class="box narrow">
-  <h1>Sign in</h1>
+<div id="msg" aria-live="polite"></div>
+<section id="login" class="loginwrap">
+ <div class="card narrow">
+  <h1>Website admin</h1>
+  <p class="muted">Sign in with your GitHub repository and your own access key.</p>
   <form id="loginForm" data-form="login">
-   <label><span>Repository</span><input name="repo" required autocomplete="off" placeholder="owner/name" spellcheck="false"><small>Your GitHub name and the repository name, for example mycompany/royal-auto-import.</small></label>
-   <label><span>Access key</span><input name="token" type="password" required autocomplete="off" spellcheck="false"><small>The key you created on GitHub (see the setup guide). Never share it.</small></label>
-   <label class="row"><input type="checkbox" name="remember"> <span>Remember the key on this device</span></label>
-   <button class="main">Sign in</button>
+   <label class="f"><span>Repository</span><input name="repo" required autocomplete="off" placeholder="owner/name" spellcheck="false"><small>Your GitHub name and the repository name, for example mycompany/royal-auto-import.</small></label>
+   <label class="f"><span>Access key</span><input name="token" type="password" required autocomplete="off" spellcheck="false"><small>The key you created on GitHub (see the setup guide). Never share it.</small></label>
+   <label class="switch"><input type="checkbox" name="remember"><span>Remember the key on this device</span></label>
+   <button class="btn main">Sign in</button>
   </form>
- </section>
- <div id="app" hidden><div id="view"></div></div>
-</main>
+ </div>
+</section>
+<div id="app" hidden>
+ <aside class="side">
+  <div class="brand"><b>Royal Auto Import</b><small>Website admin</small></div>
+  <nav id="nav">
+   <a href="#overview" data-nav="overview">Overview</a>
+   <a href="#cars" data-nav="cars">Cars</a>
+   <a href="#company" data-nav="company">Company details</a>
+   <a href="#texts/hy" data-nav="texts">Page texts</a>
+   <a href="#history" data-nav="history">History</a>
+   <a href="#users" data-nav="users" id="navUsers" hidden>Users</a>
+  </nav>
+  <div class="who"><span id="who"></span><span id="role" class="badge"></span><a href="../" target="_blank" rel="noopener">View website ↗</a><button type="button" class="linkbtn" data-a="signout">Sign out</button></div>
+ </aside>
+ <main><div id="pub" class="pub" hidden role="status"></div><div id="view"></div></main>
+</div>
 <div id="busy" role="status"><span id="busyText">Working…</span></div>
 </body>
 </html>
