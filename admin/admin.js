@@ -86,6 +86,7 @@ function newSlug(name) {
 }
 const emptyCar = () => ({ slug: "", name: "", origin: "kr", body: "suv", fuel: "petrol", year: null, trim: "", kw: null, drive: "", battery: null, range: "", erange: "", len: null, wb: null, seats: null,
   color: "#8b97a8", src: "", price: "", note: { hy: "", ru: "", en: "" }, visible: true, featured: false, photos: [], inside: [], spin: [], panorama: "", stock: { out: [], in: [] } });
+const wm = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=320";
 const photoSrc = p => S.local[p] || "../" + p;
 const input = (label, name, value, attrs = "", help = "") => `<label><span>${esc(label)}</span><input name="${esc(name)}" value="${esc(value)}" ${attrs}>${help ? `<small>${esc(help)}</small>` : ""}</label>`;
 const area = (label, name, value, rows = 3) => `<label class="wide"><span>${esc(label)}</span><textarea name="${esc(name)}" rows="${rows}">${esc(value)}</textarea></label>`;
@@ -157,7 +158,7 @@ function carFromForm(f) {
 const screens = {
   cars() {
     const rows = S.data.cars.map(c => {
-      const own = (c.photos || []).length + (c.inside || []).length, thumb = c.photos?.[0] ? `<img src="${esc(photoSrc(c.photos[0]))}" alt="">` : c.stock?.out?.[0] ? `<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(c.stock.out[0])}?width=320" alt="">` : `<span class="nophoto">No photo</span>`;
+      const own = (c.photos || []).length + (c.inside || []).length, thumb = c.photos?.[0] ? `<img src="${esc(photoSrc(c.photos[0]))}" alt="">` : c.stock?.out?.length ? `<img src="${esc(wm(c.stock.out[0]))}" data-more="${esc(JSON.stringify(c.stock.out.slice(1)))}" alt="">` : `<span class="nophoto">No photo</span>`;
       const pill = (k, on, off) => `<button class="pill ${c[k] ? "on" : ""}" data-a="toggle" data-slug="${esc(c.slug)}" data-key="${k}">${c[k] ? on : off}</button>`;
       return `<li class="car" data-name="${esc(c.name.toLowerCase())}">${thumb}<div class="grow"><a href="#car/${esc(c.slug)}"><b>${esc(c.name)}</b></a><small>${esc(REGIONS[c.origin] || "")} · ${esc(FUELS[c.fuel] || "")} · ${esc(c.price || "Price on request")} · ${own ? own + " own photos" : "no own photos yet"}</small></div>${pill("visible", "On website", "Hidden")}${pill("featured", "★ On home page", "☆ Not on home")}<a class="button" href="#car/${esc(c.slug)}">Edit</a></li>`;
     }).join("");
@@ -226,6 +227,12 @@ async function show() {
 /* ---------- actions ---------- */
 const carFrom = slug => S.data.cars[findCar(slug)];
 const here = () => (location.hash.split("/")[1] || "");
+document.addEventListener("error", e => {
+  const i = e.target; if (!(i instanceof HTMLImageElement) || !i.dataset.more) return;
+  const rest = JSON.parse(i.dataset.more);
+  if (rest.length) { i.dataset.more = JSON.stringify(rest.slice(1)); i.src = wm(rest[0]); }
+  else { const n = document.createElement("span"); n.className = "nophoto"; n.textContent = "Sample photo"; i.replaceWith(n); }
+}, true);
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const a = b.dataset.a, slug = here();
