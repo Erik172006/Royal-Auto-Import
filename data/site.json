@@ -80,7 +80,7 @@
    "color": "#2d6a5c",
    "src": "https://en.wikipedia.org/wiki/Li_L7",
    "visible": true,
-   "featured": true,
+   "featured": false,
    "price": "",
    "note": {
     "hy": "",
