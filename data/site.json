@@ -1,0 +1,1203 @@
+{
+ "company": {
+  "name": "Royal Auto Import",
+  "logoTop": "ROYAL",
+  "logoBottom": "AUTO IMPORT",
+  "phone": "+374 93 588558",
+  "map": "",
+  "listing": "https://www.spyur.am/en/companies/royal-auto-import/45208/"
+ },
+ "sources": [
+  [
+   "PAN.am",
+   "https://www.pan.am/en/627511"
+  ],
+  [
+   "Radar.am",
+   "https://radar.am/en/news/social-2788924853/"
+  ],
+  [
+   "TKS.ru",
+   "https://www.tks.ru/autonews/2026/08/07/0013/eek-uvelichila-kvotu-armenii-na-besposhlinnyij-vvoz-elektromobilej/print/"
+  ],
+  [
+   "Carawon",
+   "https://carawon.com/en/import-to-armenia"
+  ]
+ ],
+ "cars": [
+  {
+   "slug": "zeekr-7x",
+   "name": "Zeekr 7X",
+   "origin": "cn",
+   "body": "suv",
+   "fuel": "ev",
+   "year": 2026,
+   "trim": "Max RWD, 103 kWh",
+   "kw": 375,
+   "drive": "RWD",
+   "battery": 103,
+   "range": "802 km (CLTC)",
+   "len": 4825,
+   "wb": 2925,
+   "color": "#c9d2dc",
+   "src": "https://en.wikipedia.org/wiki/Zeekr_7X",
+   "visible": true,
+   "featured": true,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Zeekr 7X 005.jpg",
+     "Zeekr 7X 002.jpg",
+     "2024 Zeekr 7X front view.png"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "li-l7",
+   "name": "Li Auto L7",
+   "origin": "cn",
+   "body": "suv",
+   "fuel": "erev",
+   "trim": "Max / Ultra, 52.3 kWh",
+   "kw": 330,
+   "drive": "AWD",
+   "battery": 52.3,
+   "erange": "240 km (WLTC)",
+   "len": 5050,
+   "wb": 3005,
+   "seats": 5,
+   "color": "#2d6a5c",
+   "src": "https://en.wikipedia.org/wiki/Li_L7",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Li Auto L7 001.jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "byd-song-plus",
+   "name": "BYD Song Plus DM-i",
+   "origin": "cn",
+   "body": "suv",
+   "fuel": "phev",
+   "year": 2025,
+   "trim": "26.6 kWh",
+   "kw": 160,
+   "battery": 26.6,
+   "erange": "128 km (CLTC)",
+   "len": 4775,
+   "wb": 2765,
+   "seats": 5,
+   "color": "#e9e7e1",
+   "src": "https://data.carnewschina.com/database/byd/byd-song-plus-dm-i/2025",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "2023 BYD Song Plus DM-i.jpg",
+     "2023 BYD Song Plus DM-i (front).jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "byd-seal",
+   "name": "BYD Seal",
+   "origin": "cn",
+   "body": "sedan",
+   "fuel": "ev",
+   "trim": "82.5 kWh RWD (EU)",
+   "kw": 230,
+   "drive": "RWD",
+   "battery": 82.5,
+   "range": "570 km (WLTP)",
+   "len": 4800,
+   "wb": 2920,
+   "seats": 5,
+   "color": "#2f6bd8",
+   "src": "https://ev-database.org/car/3515/BYD-SEAL-825-kWh-RWD-Design",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "BYD Seal 2023010703.jpg",
+     "BYD Seal 006.jpg"
+    ],
+    "in": [
+     "The interior of BYD SEAL.jpg"
+    ]
+   }
+  },
+  {
+   "slug": "geely-monjaro",
+   "name": "Geely Monjaro",
+   "origin": "cn",
+   "body": "suv",
+   "fuel": "petrol",
+   "trim": "2.0T, 8AT AWD",
+   "kw": 177,
+   "drive": "AWD",
+   "color": "#3c4452",
+   "src": "https://en.wikipedia.org/wiki/Geely_Xingyue_L",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Geely Monjaro.jpg",
+     "Geely Xingyue L 001.jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "tesla-model-y",
+   "name": "Tesla Model Y",
+   "origin": "us",
+   "body": "suv",
+   "fuel": "ev",
+   "trim": "Long Range AWD",
+   "kw": 286,
+   "drive": "AWD",
+   "len": 4790,
+   "wb": 2890,
+   "seats": 5,
+   "color": "#a3262f",
+   "src": "https://en.wikipedia.org/wiki/Tesla_Model_Y",
+   "visible": true,
+   "featured": true,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Tesla Model Y facelift 001.jpg",
+     "Tesla Model Y Juniper Stealth Grey (1).jpg"
+    ],
+    "in": [
+     "Tesla Model Y 2025 interior.jpg"
+    ]
+   }
+  },
+  {
+   "slug": "toyota-rav4",
+   "name": "Toyota RAV4",
+   "origin": "us",
+   "body": "suv",
+   "fuel": "hybrid",
+   "year": 2026,
+   "trim": "2.5 Hybrid AWD",
+   "kw": 176,
+   "drive": "AWD",
+   "len": 4597,
+   "seats": 5,
+   "color": "#1f3f6e",
+   "src": "https://insideevs.com/reviews/794658/2026-toyota-rav4-hybrid-review/",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Toyota RAV4 2026 20260202.jpg",
+     "Japan Mobility Show Kansai 2025 (20) - Toyota RAV4 HEV CORE (XA60).jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "toyota-camry",
+   "name": "Toyota Camry",
+   "origin": "us",
+   "body": "sedan",
+   "fuel": "hybrid",
+   "year": 2027,
+   "trim": "Hybrid AWD",
+   "kw": 173,
+   "drive": "AWD",
+   "color": "#aeb4bd",
+   "src": "https://pressroom.toyota.com/?p=121210",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "2025 Toyota Camry Hybrid XSE AWD (United States) front view.png",
+     "2025 Toyota Camry Hybrid LE in Celestial Silver Metallic, front left.jpg"
+    ],
+    "in": [
+     "2025 Toyota Camry Hybrid XSE (United States) interior.png"
+    ]
+   }
+  },
+  {
+   "slug": "hyundai-tucson",
+   "name": "Hyundai Tucson Hybrid",
+   "origin": "us",
+   "body": "suv",
+   "fuel": "hybrid",
+   "year": 2026,
+   "trim": "SEL AWD",
+   "kw": 172,
+   "drive": "AWD",
+   "len": 4641,
+   "wb": 2769,
+   "seats": 5,
+   "color": "#5b6b52",
+   "src": "https://www.cars.com/research/hyundai-tucson_hybrid-2026/specs/473878",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Hyundai Tucson NX4 1.6 GLS HEV Pine Green Matte - front.jpg",
+     "Hyundai Tucson (NX4, SWB) Facelift IMG 2347.jpg"
+    ],
+    "in": [
+     "HYUNDAI TUCSON HYBRID (NX4) CHINA VERSION INTERIOR.jpg"
+    ]
+   }
+  },
+  {
+   "slug": "hyundai-santa-fe",
+   "name": "Hyundai Santa Fe Hybrid",
+   "origin": "kr",
+   "body": "suv",
+   "fuel": "hybrid",
+   "trim": "1.6T Hybrid, 239 PS",
+   "kw": 176,
+   "len": 4830,
+   "wb": 2815,
+   "color": "#4f6457",
+   "src": "https://dmassets.hyundai.com/is/content/hyundaiautoever/SANTA_FE_HEV_Tech_and_Specpdf",
+   "visible": true,
+   "featured": true,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "2024 Hyundai Santa Fe (MX5) IMG 5295.jpg",
+     "2024 Hyundai Santa Fe (MX5) 01.jpg",
+     "2024 Hyundai Santa Fe (MX5) 02.jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "kia-sorento",
+   "name": "Kia Sorento Hybrid",
+   "origin": "kr",
+   "body": "suv",
+   "fuel": "hybrid",
+   "year": 2026,
+   "trim": "EX FWD (US-market figures)",
+   "kw": 169,
+   "drive": "FWD",
+   "len": 4816,
+   "color": "#dfe2e4",
+   "src": "https://www.cars.com/research/kia-sorento_hybrid-2026/specs/480775",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Kia Sorento Hybrid MQ4 HEV PE Snow White Pearl (5).jpg",
+     "Kia Sorento Hybrid MQ4 HEV PE Snow White Pearl (3).jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "vw-id4",
+   "name": "Volkswagen ID.4",
+   "origin": "eu",
+   "body": "suv",
+   "fuel": "ev",
+   "year": 2027,
+   "trim": "Pro, 77 kWh",
+   "kw": 210,
+   "drive": "RWD",
+   "battery": 77,
+   "range": "up to 574 km (WLTP)",
+   "len": 4584,
+   "wb": 2771,
+   "seats": 5,
+   "color": "#5d6470",
+   "src": "https://ev-database.org/car/3875/Volkswagen-ID4-Pro-77-kWh",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Volkswagen ID.4 IMG 4307.jpg",
+     "Volkswagen ID.4 1X7A0360.jpg"
+    ],
+    "in": []
+   }
+  },
+  {
+   "slug": "skoda-kodiaq",
+   "name": "Škoda Kodiaq",
+   "origin": "eu",
+   "body": "suv",
+   "fuel": "petrol",
+   "trim": "2.0 TSI 4x4, 204 hp",
+   "kw": 150,
+   "drive": "AWD",
+   "len": 4758,
+   "wb": 2791,
+   "seats": 5,
+   "color": "#1d4a43",
+   "src": "https://www.auto-data.net/en/skoda-kodiaq-ii-2.0-tsi-204hp-4x4-dsg-49889",
+   "visible": true,
+   "featured": false,
+   "price": "",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [
+     "Škoda Kodiaq II IMG 9433.jpg"
+    ],
+    "in": []
+   }
+  }
+ ],
+ "texts": {
+  "hy": {
+   "full": "Հայաստան, 0064, Երևան, Առնո Բաբաջանյան փ., 58/2 շենք (Մալաթիա-Սեբաստիա վարչական շրջան)",
+   "short": "Առնո Բաբաջանյան 58/2, Երևան",
+   "closes": "11:00–00:00",
+   "daily": "ամեն օր",
+   "hoursNote": "Երկուշաբթի–կիրակի՝ 11:00–00:00",
+   "expVal": "~20 տարի",
+   "expNote": "Հայաստանում",
+   "partner": "AutoWini Հայաստանում",
+   "partnerVal": "Պաշտոնական ներկայացուցիչ",
+   "h1a": "Նոր մեքենաներ",
+   "h1b": "Կորեայից, Չինաստանից, ԱՄՆ-⁠ից և Եվրոպայից",
+   "lead": "{name}-ը ընտրում և Հայաստան է հասցնում ավտոմեքենաներ՝ ներառյալ մաքսազերծումն ու լոգիստիկան։ Դիտեք մոդելը 360°, իսկ գինն ու ժամկետը ճշտեք զանգով։",
+   "regions": "Որտեղից ենք բերում մեքենաները",
+   "featured": "Հայտնի մոդելներ",
+   "catalogNote": "Օրինակ մոդելներ։ Լուսանկարները ցույց են տալիս մոդելը, ոչ թե առկա մեքենան։ Առկայությունը, կոմպլեկտացիան և գինը ճշտեք {name}-ում։",
+   "aboutTitle": "{name}-ի մասին",
+   "aboutLead": "{name}-ը ավտոմեքենաների ներմուծման հայկական ձեռնարկություն է՝ կայացած ներմուծող և վաճառող ընկերություն՝ շուկայում մոտ երկու տասնամյակի փորձով։",
+   "aboutBlocks": [
+    [
+     "Ոլորտի փորձ",
+     "Մոտ 20 տարի հայկական շուկայում։"
+    ],
+    [
+     "Միջազգային գործընկերություն",
+     "AutoWini-ի պաշտոնական ներկայացուցիչ Հայաստանում։"
+    ],
+    [
+     "Ինչ ենք ներմուծում",
+     "Մարդատար ավտոմեքենաներ, հիբրիդներ և էլեկտրամոբիլներ՝ ուղիղ առաքմամբ Հայաստան։"
+    ],
+    [
+     "Մատակարարման տարածաշրջաններ",
+     "Հարավային Կորեա, Չինաստան, ԱՄՆ և Եվրամիություն։"
+    ],
+    [
+     "Մաքսազերծում և լոգիստիկա",
+     "Ընտրում և հասցնում ենք մեքենաները՝ ներառյալ մաքսազերծումն ու լոգիստիկան։"
+    ],
+    [
+     "Այցելեք",
+     "{short}։ Աշխատաժամեր՝ {hours}։"
+    ]
+   ],
+   "faqTitle": "Հաճախ տրվող հարցեր",
+   "faq": [
+    [
+     "Վաճառո՞ւմ եք օգտագործված մեքենաներ",
+     "Այս կայքում ներկայացված են միայն նոր ավտոմեքենաներ։"
+    ],
+    [
+     "Որքա՞ն արժե մեքենան",
+     "Գինը կախված է մոդելից, կոմպլեկտացիայից, փոխարժեքից, առաքումից և մաքսատուրքից։ Հաշվարկի համար զանգահարեք {phone}։"
+    ],
+    [
+     "Որքա՞ն է տևում առաքումը",
+     "Կախված է երկրից, ուղուց և առկայությունից։ Խնդրեք նշել ամսաթիվը պայմանագրում։"
+    ],
+    [
+     "Կարո՞ղ եմ ընտրել գույնն ու կոմպլեկտացիան",
+     "Ասեք՝ ինչ եք ուզում։ Կճշտենք, թե որ տարբերակները կարելի է պատվիրել։"
+    ],
+    [
+     "Կա՞ երաշխիք",
+     "Պայմանները կախված են ապրանքանիշից և գնման երկրից։ Մինչև վճարելը խնդրեք դրանք գրավոր։"
+    ],
+    [
+     "Կա՞ վարկ կամ փոխանակում",
+     "Վճարման տարբերակների մասին հարցրեք հեռախոսով։"
+    ],
+    [
+     "Պատկերներն իրակա՞ն են",
+     "Լուսանկարները Wikimedia Commons-ից են և ցույց են տալիս մոդելը, ոչ թե մեր մեքենաները։ 3D տեսքերը ցուցադրական են։ Խնդրեք մեզնից կոնկրետ մեքենայի լուսանկարները։"
+    ],
+    [
+     "Կարո՞ղ եմ այցելել",
+     "Այո։ Մեր հասցեն՝ {short}։ Աշխատաժամեր՝ {hours}։ Նախապես զանգահարեք՝ ճշտելու, թե որ մեքենաները կարելի է դիտել։"
+    ],
+    [
+     "Զբաղվո՞ւմ եք մաքսազերծմամբ և առաքմամբ",
+     "Այո։ {name}-ի աշխատանքը ներառում է մաքսազերծումը և լոգիստիկան մինչև Հայաստան։ Ճշտեք, թե այդ ծախսերից որոնք են ներառված ձեր գնի մեջ։"
+    ],
+    [
+     "Ո՞ր երկրներից են բերվում մեքենաները",
+     "Հարավային Կորեայից, Չինաստանից, ԱՄՆ-ից և Եվրամիության երկրներից։"
+    ]
+   ],
+   "howTitle": "Ինչպես է ընթանում պատվերը",
+   "howLead": "Սրանք մեքենա ներկրելու սովորական փուլերն են։ Ձեր պատվերի պայմաններն ու ժամկետը ճշտեք մեզ մոտ։",
+   "steps": [
+    [
+     "Մոդելի ընտրություն",
+     "Ընտրեք թափքը, շարժիչը, գույնը և անհրաժեշտ հարմարությունները։"
+    ],
+    [
+     "Գնի հաշվարկ",
+     "Խնդրեք ամբողջական արժեքը՝ մեքենա, առաքում, մաքսատուրք, ԱԱՀ և գրանցում։"
+    ],
+    [
+     "Գրավոր պայմանագիր",
+     "Ստուգեք պայմանագիրը, կոմպլեկտացիան, վճարման փուլերը, առաքման ժամկետը և գումարի վերադարձի պայմանները։"
+    ],
+    [
+     "Առաքում",
+     "Մեքենան ուղևորվում է Հայաստան։ Խնդրեք VIN կոդը և տեղեկություն դրա գտնվելու վայրի մասին։"
+    ],
+    [
+     "Մաքսազերծում և զննում",
+     "Մեքենան անցնում է մաքսային ձևակերպում և տեխզննում։"
+    ],
+    [
+     "Գրանցում և հանձնում",
+     "Զննեք մեքենան, ստացեք փաստաթղթերը և գրանցեք այն ճանապարհային ոստիկանությունում։"
+    ]
+   ],
+   "checkTitle": "Ստուգեք մինչև վճարելը",
+   "checks": [
+    "VIN կոդը և որ մեքենան նոր է",
+    "Ամբողջական գինը՝ մաքսատուրքով և ԱԱՀ-ով",
+    "Երաշխիքը՝ ով է տալիս և որտեղ է վերանորոգվում",
+    "Առաքման ժամկետը և ինչ է լինում ուշացման դեպքում",
+    "Էլեկտրամոբիլի լիցքավորման բնիկը և ադապտերը",
+    "Էկրանի լեզուն և որ հավելվածներն են աշխատում Հայաստանում"
+   ],
+   "reqTitle": "Ուղարկել հայտ",
+   "reqLead": "Նշեք ձեր ցանկությունները, ապա ուղարկեք պատրաստի հաղորդագրությունը {phone} համարին կամ զանգահարեք։",
+   "hello": "Բարև ձեզ, {name}։ Ուզում եմ տեղեկանալ նոր մեքենա պատվիրելու մասին։",
+   "countriesTitle": "Որտեղից ենք բերում մեքենաները",
+   "countriesLead": "Հարավային Կորեա, Չինաստան, ԱՄՆ և Եվրամիություն։ Ընտրեք տարածաշրջանը՝ տեսնելու օրինակ մոդելները և ինչ ստուգել։",
+   "krShort": "Կորեական ապրանքանիշերի մոդելներ։ Մենք AutoWini-ի պաշտոնական ներկայացուցիչն ենք։",
+   "krTitle": "Նոր մեքենաներ Հարավային Կորեայից",
+   "krLead": "{name}-ը AutoWini-ի պաշտոնական ներկայացուցիչն է Հայաստանում։ Պատվիրելուց առաջ ստուգեք հետևյալը։",
+   "krBlocks": [
+    [
+     "AutoWini",
+     "AutoWini-ն ավտոմեքենաների արտահանման կորեական հարթակ է։ Ձեզ առաջարկվող ցանկացած մեքենայի համար խնդրեք VIN կոդը, վազքը և վիճակի հաշվետվությունը՝ ճշգրիտ իմանալու՝ արդյոք այն նոր է։"
+    ],
+    [
+     "Առաքման ուղի",
+     "Ճշտեք ուղին, նավահանգիստը և առաքման ժամկետը։ Խնդրեք ամսաթիվը նշել պայմանագրում։"
+    ],
+    [
+     "Լեզու և ծրագրեր",
+     "Կորեական շուկայի մեքենաների մենյուն և նավիգացիան կարող են լինել կորեերեն։ Հարցրեք՝ կարելի է փոխել լեզուն և ինչն է աշխատում Հայաստանում։"
+    ],
+    [
+     "Լիցքավորում",
+     "Կորեական շուկայի էլեկտրամոբիլները սովորաբար արագ լիցքավորման համար ունեն CCS1 բնիկ։ Նախապես ստուգեք կայաններն ու ադապտերները։"
+    ],
+    [
+     "Երաշխիք",
+     "Կորեական գործարանային երաշխիքը կարող է Հայաստանում չգործել։ Հարցրեք՝ ով է պատասխանատու վերանորոգման համար։"
+    ]
+   ],
+   "cnShort": "Չինական ապրանքանիշերի էլեկտրական, հիբրիդային և բենզինային մոդելներ։",
+   "cnTitle": "Նոր մեքենաներ Չինաստանից",
+   "cnLead": "Չինական ապրանքանիշերն ունեն բազմաթիվ էլեկտրական և հիբրիդային մոդելներ՝ մեծ էկրաններով և վարորդին օգնող համակարգերով։ Պատվիրելուց առաջ ստուգեք հետևյալը։",
+   "cnBlocks": [
+    [
+     "Վազքի պաշար",
+     "Չինական տվյալներում հաճախ օգտագործվում է CLTC թեստը, որը սովորաբար WLTP-ից բարձր թվեր է տալիս։ Իրական վազքը կախված է արագությունից, եղանակից և ջեռուցումից։"
+    ],
+    [
+     "Լիցքավորում",
+     "Չինական շուկայի մեքենաներն ունեն GB/T բնիկ։ Ստուգեք՝ արդյոք այն համապատասխանում է ձեր օգտագործելիք լիցքավորման կայաններին, կամ հարցրեք ադապտերի մասին։"
+    ],
+    [
+     "Ծրագրեր",
+     "Ճշտեք մենյուի լեզուները և արդյոք նավիգացիան, հավելվածներն ու թարմացումներն աշխատում են Հայաստանում։"
+    ],
+    [
+     "Երաշխիք և պահեստամասեր",
+     "Չինական շուկայի գործարանային երաշխիքը կարող է արտերկրում չգործել։ Ստացեք պայմանները գրավոր։"
+    ],
+    [
+     "Էլեկտրամոբիլի տեսակներ",
+     "Էլեկտրական՝ միայն մարտկոց։ Լիցքավորվող հիբրիդ՝ լիցքավորվում է վարդակից և օգտագործում նաև բենզին։ Գեներատորով՝ անիվները պտտում են էլեկտրաշարժիչները, իսկ բենզինային շարժիչը հոսանք է արտադրում։"
+    ]
+   ],
+   "usShort": "Նոր մեքենաներ՝ ամերիկյան շուկայի տարբերակներով։",
+   "usTitle": "Նոր մեքենաներ Ամերիկայից",
+   "usLead": "Ամերիկյան շուկայի տարբերակները տարբերվում են եվրոպականից։ Պատվիրելուց առաջ ստուգեք հետևյալը։",
+   "usBlocks": [
+    [
+     "Առաքման ուղի",
+     "ԱՄՆ-ից մեքենաները սովորաբար ծովով հասնում են Փոթի (Վրաստան), ապա ճանապարհով՝ Երևան։ Ոլորտի մեկ աղբյուր արևելյան ափից ճանապարհը գնահատում է 35–45 օր։ Սա {name}-ի խոստումը չէ։"
+    ],
+    [
+     "Չափման միավորներ",
+     "Վահանակը կարող է ցույց տալ մղոններ և Ֆարենհեյթի աստիճաններ։ Հարցրեք՝ կարելի է փոխել մետրական համակարգի։"
+    ],
+    [
+     "Լիցքավորում",
+     "ԱՄՆ-ի շուկայի էլեկտրամոբիլներն ունեն NACS կամ CCS1 բնիկներ։ Նախապես ստուգեք կայաններն ու ադապտերները։"
+    ],
+    [
+     "Երաշխիք",
+     "Ամերիկյան գործարանային երաշխիքը կարող է Հայաստանում չգործել։ Հարցրեք՝ ով է պատասխանատու վերանորոգման համար։"
+    ],
+    [
+     "Լույսեր և ռադիո",
+     "Լուսարձակները, շրջադարձի ցուցիչները և ռադիոհաճախականությունները կարող են տարբերվել։ Հարցրեք՝ արդյոք փոփոխություններ են պետք։"
+    ]
+   ],
+   "euShort": "Նոր մեքենաներ՝ եվրոպական շուկայի տարբերակներով։",
+   "euTitle": "Նոր մեքենաներ Եվրոպայից",
+   "euLead": "Եվրամիության երկրներից բերվող մեքենաներ։ Պատվիրելուց առաջ ստուգեք հետևյալը։",
+   "euBlocks": [
+    [
+     "Գին և հարկեր",
+     "Հարցրեք՝ արդյոք գնից հանված է եվրոպական ԱԱՀ-ն և ներմուծման որ վճարներն են ներառված։"
+    ],
+    [
+     "Առաքման ուղի",
+     "Ճշտեք ուղին և ժամանման ակնկալվող ամսաթիվը։"
+    ],
+    [
+     "Փաստաթղթեր",
+     "Մինչև վճարելը խնդրեք VIN կոդը, հաշիվ-ապրանքագիրը և համապատասխանության վկայագիրը։"
+    ],
+    [
+     "Լիցքավորում",
+     "Եվրոպական էլեկտրամոբիլներն ունեն Type 2 և CCS2 բնիկներ։ Ստուգեք՝ արդյոք ձեր կայանները համապատասխանում են։"
+    ],
+    [
+     "Երաշխիք",
+     "Հարցրեք՝ արդյոք արտադրողի երաշխիքը գործում է Հայաստանում և ով է պատասխանատու վերանորոգման համար։"
+    ]
+   ],
+   "customsTitle": "Ներկրման կանոնները Հայաստանում",
+   "checked": "Ստուգվել է 2026 թ. դեկտեմբերի 1-ին։ Կանոնները փոխվում են, ճշտեք դրանք մինչև պատվիրելը։",
+   "customs": [
+    "Էլեկտրամոբիլների ներմուծման ԱԱՀ-ի արտոնությունը գործում է մինչև 2027 թ. հունվարի 1-ը (Էկոնոմիկայի նախարարության տվյալներով՝ 2026 թ. նոյեմբերի հրապարակումներ)։ ԱԱՀ-ի ստանդարտ դրույքաչափը 20% է։",
+    "Ստուգման օրվա դրությամբ 2027 թ. էլեկտրամոբիլների մաքսային արտոնության մասին որոշում ընդունված չէր։",
+    "2026 թ. համար Հայաստանն ուներ 20 000 էլեկտրամոբիլ առանց մաքսատուրքի ներմուծելու քվոտա։",
+    "Գրանցվում են միայն ձախ ղեկով մեքենաները։",
+    "Գրանցման համար պետք են մաքսային ձևակերպում, տեխզննում, ապահովագրություն, անձը հաստատող փաստաթուղթ և մեքենայի ծագման վկայագիր։"
+   ]
+  },
+  "ru": {
+   "full": "Армения, 0064, Ереван, ул. Арно Бабаджаняна, здание 58/2 (адм. район Малатия-Себастия)",
+   "short": "ул. Арно Бабаджаняна, 58/2, Ереван",
+   "closes": "11:00–00:00",
+   "daily": "ежедневно",
+   "hoursNote": "Понедельник–воскресенье, 11:00–00:00",
+   "expVal": "~20 лет",
+   "expNote": "в Армении",
+   "partner": "AutoWini в Армении",
+   "partnerVal": "Официальный представитель",
+   "h1a": "Новые автомобили из",
+   "h1b": "Кореи, Китая, США и Европы",
+   "lead": "{name} подбирает автомобили и доставляет их в Армению, включая таможенное оформление и логистику. Посмотрите модель в 360°, а цену и сроки уточните по телефону.",
+   "regions": "Откуда мы привозим автомобили",
+   "featured": "Популярные модели",
+   "catalogNote": "Примеры моделей. Фото показывают модель, а не машину в наличии. Наличие, точную комплектацию и цену уточняйте в {name}.",
+   "aboutTitle": "О компании {name}",
+   "aboutLead": "{name} — армянское предприятие по импорту автомобилей: авторитетная компания по импорту и продаже автомобилей с опытом на рынке около двух десятилетий.",
+   "aboutBlocks": [
+    [
+     "Опыт в отрасли",
+     "Около 20 лет на рынке Армении."
+    ],
+    [
+     "Международное партнёрство",
+     "Официальный представитель AutoWini в Армении."
+    ],
+    [
+     "Что мы привозим",
+     "Легковые автомобили, гибриды и электромобили с доставкой прямо в Армению."
+    ],
+    [
+     "Регионы поставок",
+     "Южная Корея, Китай, США и Европейский союз."
+    ],
+    [
+     "Таможня и логистика",
+     "Подбираем и доставляем автомобили, включая таможенное оформление и логистику."
+    ],
+    [
+     "Приезжайте",
+     "{short}. Часы работы: {hours}."
+    ]
+   ],
+   "faqTitle": "Частые вопросы",
+   "faq": [
+    [
+     "Вы продаёте машины с пробегом?",
+     "На этом сайте представлены только новые автомобили."
+    ],
+    [
+     "Сколько стоит машина?",
+     "Цена зависит от модели, комплектации, курса, доставки и таможни. Для расчёта позвоните {phone}."
+    ],
+    [
+     "Сколько ждать доставку?",
+     "Зависит от страны, маршрута и наличия. Попросите назвать дату и записать её в договор."
+    ],
+    [
+     "Можно выбрать цвет и комплектацию?",
+     "Скажите, что вам нужно. Мы уточним, какие варианты можно заказать."
+    ],
+    [
+     "Есть гарантия?",
+     "Условия зависят от бренда и страны покупки. Запросите их письменно до оплаты."
+    ],
+    [
+     "Есть кредит или trade-in?",
+     "О способах оплаты спросите по телефону."
+    ],
+    [
+     "Изображения настоящие?",
+     "Фото взяты из Wikimedia Commons и показывают модель, а не наши машины. 3D-виды — демонстрация. Попросите у нас фото конкретной машины."
+    ],
+    [
+     "Можно приехать?",
+     "Да. Наш адрес: {short}. Часы работы: {hours}. Позвоните заранее и уточните, какие машины можно посмотреть."
+    ],
+    [
+     "Вы занимаетесь таможней и доставкой?",
+     "Да. {name} берёт на себя таможенное оформление и логистику до Армении. Уточните, какие из этих расходов входят в вашу цену."
+    ],
+    [
+     "Из каких стран привозят машины?",
+     "Из Южной Кореи, Китая, США и стран Европейского союза."
+    ]
+   ],
+   "howTitle": "Как проходит заказ",
+   "howLead": "Это обычные этапы доставки автомобиля. Условия и сроки вашего заказа уточните у нас.",
+   "steps": [
+    [
+     "Выбор модели",
+     "Выберите кузов, двигатель, цвет и нужные опции."
+    ],
+    [
+     "Расчёт цены",
+     "Попросите полную стоимость: машина, доставка, пошлина, НДС и регистрация."
+    ],
+    [
+     "Договор",
+     "Проверьте договор, комплектацию, этапы оплаты, срок поставки и условия возврата."
+    ],
+    [
+     "Доставка",
+     "Машина едет в Армению. Запросите VIN и сообщения о её местонахождении."
+    ],
+    [
+     "Таможня и осмотр",
+     "Автомобиль проходит таможенное оформление и технический осмотр."
+    ],
+    [
+     "Регистрация и выдача",
+     "Осмотрите машину, получите документы и зарегистрируйте её в дорожной полиции."
+    ]
+   ],
+   "checkTitle": "Проверьте до оплаты",
+   "checks": [
+    "VIN и то, что машина новая",
+    "Полную цену с пошлиной и НДС",
+    "Гарантию: кто её даёт и где ремонтируют",
+    "Срок поставки и что будет при задержке",
+    "Разъём зарядки и переходник для электромобиля",
+    "Язык экрана и какие приложения работают в Армении"
+   ],
+   "reqTitle": "Оставить заявку",
+   "reqLead": "Укажите пожелания, затем отправьте готовое сообщение на {phone} или позвоните.",
+   "hello": "Здравствуйте, {name}! Хочу узнать о заказе нового автомобиля.",
+   "countriesTitle": "Откуда мы привозим автомобили",
+   "countriesLead": "Южная Корея, Китай, США и Европейский союз. Выберите регион, чтобы увидеть примеры моделей и что проверить.",
+   "krShort": "Модели корейских брендов. Мы официальный представитель AutoWini.",
+   "krTitle": "Новые автомобили из Южной Кореи",
+   "krLead": "{name} — официальный представитель AutoWini в Армении. Перед заказом проверьте следующее.",
+   "krBlocks": [
+    [
+     "AutoWini",
+     "AutoWini — корейская платформа по экспорту автомобилей. Для любой предложенной машины попросите VIN, пробег и отчёт о состоянии, чтобы точно знать, новая ли она."
+    ],
+    [
+     "Маршрут",
+     "Уточните маршрут, порт и срок доставки. Попросите записать дату в договор."
+    ],
+    [
+     "Язык и программы",
+     "В машинах для корейского рынка меню и навигация могут быть на корейском. Спросите, меняется ли язык и что работает в Армении."
+    ],
+    [
+     "Зарядка",
+     "Электромобили для рынка Кореи обычно используют разъём CCS1 для быстрой зарядки. Проверьте станции и переходники до заказа."
+    ],
+    [
+     "Гарантия",
+     "Корейская заводская гарантия может не действовать в Армении. Спросите, кто отвечает за ремонт."
+    ]
+   ],
+   "cnShort": "Электромобили, гибриды и бензиновые модели китайских брендов.",
+   "cnTitle": "Новые автомобили из Китая",
+   "cnLead": "У китайских брендов много электрических и гибридных моделей с большими экранами и помощниками водителя. Перед заказом проверьте следующее.",
+   "cnBlocks": [
+    [
+     "Запас хода",
+     "В китайских данных часто используется цикл CLTC, он обычно даёт цифры выше, чем WLTP. Реальный пробег зависит от скорости, погоды и отопления."
+    ],
+    [
+     "Зарядка",
+     "Машины для рынка Китая имеют разъём GB/T. Проверьте, подходит ли он к вашим зарядным станциям, или спросите о переходнике."
+    ],
+    [
+     "Программы",
+     "Уточните языки меню и работают ли в Армении навигация, приложения и обновления."
+    ],
+    [
+     "Гарантия и запчасти",
+     "Заводская гарантия для китайского рынка может не действовать за рубежом. Получите условия письменно."
+    ],
+    [
+     "Типы электромобилей",
+     "Электромобиль: только батарея. Подключаемый гибрид: заряжается от розетки и использует бензин. С генератором: колёса крутят электромоторы, а бензиновый двигатель вырабатывает ток."
+    ]
+   ],
+   "usShort": "Новые машины в версиях для американского рынка.",
+   "usTitle": "Новые автомобили из Америки",
+   "usLead": "Версии для американского рынка отличаются от европейских. Перед заказом проверьте следующее.",
+   "usBlocks": [
+    [
+     "Маршрут",
+     "Машины из США обычно идут морем в Поти (Грузия), затем по дороге в Ереван. Один отраслевой источник оценивает путь с восточного побережья в 35–45 дней. Это не обязательство {name}."
+    ],
+    [
+     "Единицы измерения",
+     "Приборы могут показывать мили, мили в час и градусы Фаренгейта. Спросите, переключаются ли они на метрические."
+    ],
+    [
+     "Зарядка",
+     "Электромобили для рынка США имеют разъёмы NACS или CCS1. Проверьте станции и переходники до заказа."
+    ],
+    [
+     "Гарантия",
+     "Американская заводская гарантия может не действовать в Армении. Спросите, кто отвечает за ремонт."
+    ],
+    [
+     "Свет и радио",
+     "Фары, поворотники и радиочастоты могут отличаться. Спросите, нужны ли переделки для техосмотра и эксплуатации."
+    ]
+   ],
+   "euShort": "Новые машины в версиях для европейского рынка.",
+   "euTitle": "Новые автомобили из Европы",
+   "euLead": "Автомобили из стран Европейского союза. Перед заказом проверьте следующее.",
+   "euBlocks": [
+    [
+     "Цена и налоги",
+     "Спросите, вычтен ли из цены европейский НДС и какие армянские платежи за ввоз включены."
+    ],
+    [
+     "Маршрут",
+     "Уточните маршрут и ожидаемую дату прибытия."
+    ],
+    [
+     "Документы",
+     "До оплаты попросите VIN, инвойс и сертификат соответствия."
+    ],
+    [
+     "Зарядка",
+     "Европейские электромобили используют разъёмы Type 2 и CCS2. Проверьте, подходят ли ваши зарядные станции."
+    ],
+    [
+     "Гарантия",
+     "Спросите, действует ли гарантия производителя в Армении и кто отвечает за ремонт."
+    ]
+   ],
+   "customsTitle": "Правила ввоза в Армению",
+   "checked": "Проверено 1 декабря 2026 г. Правила меняются, уточняйте их до заказа.",
+   "customs": [
+    "Освобождение электромобилей от НДС при ввозе действует до 1 января 2027 г. (по данным Министерства экономики, сообщения за ноябрь 2026 г.). Стандартная ставка НДС — 20%.",
+    "Решение о таможенных льготах для электромобилей на 2027 г. на дату проверки не было принято.",
+    "На 2026 г. Армении выделена квота на беспошлинный ввоз 20 000 электромобилей.",
+    "Регистрируются только машины с левым рулём.",
+    "Для регистрации нужны таможенное оформление, техосмотр, страховка, паспорт и сертификат происхождения автомобиля."
+   ]
+  },
+  "en": {
+   "full": "58/2 Arno Babajanyan St., Yerevan 0064, Armenia (Malatia-Sebastia district)",
+   "short": "58/2 Arno Babajanyan St., Yerevan",
+   "closes": "11:00–00:00",
+   "daily": "every day",
+   "hoursNote": "Monday to Sunday, 11:00–00:00",
+   "expVal": "~20 years",
+   "expNote": "in Armenia",
+   "partner": "AutoWini in Armenia",
+   "partnerVal": "Official representative",
+   "h1a": "New cars from",
+   "h1b": "Korea, China, USA and Europe",
+   "lead": "{name} sources cars and delivers them to Armenia, including customs clearance and logistics. View each model in 360°, then call us for price and timing.",
+   "regions": "Where we source cars",
+   "featured": "Popular models to ask about",
+   "catalogNote": "Example models. Photos show the model, not a car in stock. Call {name} to confirm availability, exact specification and price.",
+   "aboutTitle": "About {name}",
+   "aboutLead": "{name} is an Armenian vehicle import enterprise: a well-established automotive import and sales company with roughly two decades of market experience.",
+   "aboutBlocks": [
+    [
+     "Industry experience",
+     "About 20 years in the Armenian market."
+    ],
+    [
+     "International partnership",
+     "Official representative of AutoWini in Armenia."
+    ],
+    [
+     "What we import",
+     "Passenger cars, hybrids and electric vehicles, delivered directly to Armenia."
+    ],
+    [
+     "Sourcing regions",
+     "South Korea, China, the United States and the European Union."
+    ],
+    [
+     "Customs and logistics",
+     "We source and deliver cars, including customs clearance and logistics."
+    ],
+    [
+     "Visit us",
+     "{short}. Opening hours: {hours}."
+    ]
+   ],
+   "faqTitle": "Frequent questions",
+   "faq": [
+    [
+     "Do you sell used cars?",
+     "This site presents new cars only."
+    ],
+    [
+     "How much does a car cost?",
+     "The price depends on the model, trim, exchange rate, delivery and customs. Call {phone} for a calculation."
+    ],
+    [
+     "How long does delivery take?",
+     "It depends on the country, route and availability. Ask for a date and have it written in the contract."
+    ],
+    [
+     "Can I choose the colour and trim?",
+     "Tell us what you want. We will confirm which options can be ordered."
+    ],
+    [
+     "Is there a warranty?",
+     "Warranty terms differ by brand and country of purchase. Ask for them in writing before paying."
+    ],
+    [
+     "Can I get a loan or trade in my car?",
+     "Please call to ask about payment options."
+    ],
+    [
+     "Are the pictures real?",
+     "Photos are from Wikimedia Commons and show the model, not our stock. The 3D views are demonstrations. Ask us for photos of the actual car."
+    ],
+    [
+     "Can I visit?",
+     "Yes. Our address is {short}. Opening hours: {hours}. Call first to ask which cars you can see."
+    ],
+    [
+     "Do you handle customs clearance and delivery?",
+     "Yes. {name}'s work includes customs clearance and logistics to Armenia. Ask which of these costs are included in your price."
+    ],
+    [
+     "Which countries do the cars come from?",
+     "South Korea, China, the United States and European Union markets."
+    ]
+   ],
+   "howTitle": "How ordering works",
+   "howLead": "These are the usual steps for bringing in a car. Ask us to confirm terms and timing for your order.",
+   "steps": [
+    [
+     "Choose a model",
+     "Pick body type, powertrain, colour and the features you need."
+    ],
+    [
+     "Get a calculation",
+     "Ask for the full price: car, delivery, customs, VAT and registration."
+    ],
+    [
+     "Agree in writing",
+     "Check the contract, the exact specification, payment stages, delivery date and refund terms."
+    ],
+    [
+     "Delivery",
+     "The car travels to Armenia. Ask for the VIN and updates on its location."
+    ],
+    [
+     "Customs and checks",
+     "The car is cleared through customs and passes technical inspection."
+    ],
+    [
+     "Registration and handover",
+     "Inspect the car, receive the documents and register it with the Road Police."
+    ]
+   ],
+   "checkTitle": "Check before you pay",
+   "checks": [
+    "The VIN and that the car is new",
+    "The total price with customs and VAT",
+    "Warranty: who provides it and where repairs are done",
+    "Delivery date and what happens if it is late",
+    "Charging connector and adapter for electric cars",
+    "Language of the screen and which apps work in Armenia"
+   ],
+   "reqTitle": "Send a request",
+   "reqLead": "Fill in your wishes, then send the ready message to {phone} or call us.",
+   "hello": "Hello {name}, I want to ask about ordering a new car.",
+   "countriesTitle": "Where we source cars",
+   "countriesLead": "South Korea, China, the United States and the European Union. Choose a region to see example models and what to check.",
+   "krShort": "Models from Korean brands. We are the official AutoWini representative.",
+   "krTitle": "New cars from South Korea",
+   "krLead": "{name} is the official representative of AutoWini in Armenia. Check these points before ordering.",
+   "krBlocks": [
+    [
+     "AutoWini",
+     "AutoWini is a Korean vehicle export platform. For any car offered to you, ask for the VIN, mileage and condition report, so you know exactly whether it is new."
+    ],
+    [
+     "Delivery route",
+     "Ask which route and port the car will take and how long it should take. Have the date written in the contract."
+    ],
+    [
+     "Language and software",
+     "Korean-market cars may have Korean menus and navigation. Ask whether the language can be changed and what works in Armenia."
+    ],
+    [
+     "Charging",
+     "Korean-market electric cars generally use the CCS1 connector for fast charging. Check chargers and adapters before ordering."
+    ],
+    [
+     "Warranty",
+     "A Korean factory warranty may not be valid in Armenia. Ask who covers repairs."
+    ]
+   ],
+   "cnShort": "Electric, plug-in and petrol models from Chinese brands.",
+   "cnTitle": "New cars from China",
+   "cnLead": "Chinese brands offer many electric and hybrid models with large screens and driver assistance. Check these points before ordering.",
+   "cnBlocks": [
+    [
+     "Range figures",
+     "Chinese data often uses the CLTC test, which usually gives higher numbers than WLTP. Real range depends on speed, weather and heating."
+    ],
+    [
+     "Charging",
+     "China-market cars use the GB/T connector. Check that it suits the chargers you will use, or ask about an adapter."
+    ],
+    [
+     "Software",
+     "Ask which menu languages are available and whether navigation, phone apps and updates work in Armenia."
+    ],
+    [
+     "Warranty and parts",
+     "A factory warranty for the Chinese market may not apply abroad. Get the warranty terms in writing."
+    ],
+    [
+     "Types of electric car",
+     "Electric: battery only. Plug-in hybrid: charges from a socket and also uses petrol. Range-extended: electric motors drive the car and a petrol engine makes electricity."
+    ]
+   ],
+   "usShort": "New cars in American-market versions.",
+   "usTitle": "New cars from America",
+   "usLead": "American-market versions differ from European ones. Check these points before ordering.",
+   "usBlocks": [
+    [
+     "Delivery route",
+     "Cars from the US usually go by sea to Poti in Georgia, then by road to Yerevan. One industry source estimates 35 to 45 days from the US East Coast. This is not a promise from {name}."
+    ],
+    [
+     "Units",
+     "Dashboards may show miles, mph and Fahrenheit. Ask whether these can be switched to metric units."
+    ],
+    [
+     "Charging",
+     "US-market electric cars use NACS or CCS1 connectors. Check chargers and adapters before ordering."
+    ],
+    [
+     "Warranty",
+     "A US factory warranty may not be valid in Armenia. Ask who covers repairs."
+    ],
+    [
+     "Lights and radio",
+     "Headlights, turn signals and radio frequencies can differ. Ask whether changes are needed for inspection and daily use."
+    ]
+   ],
+   "euShort": "New cars in European-market versions.",
+   "euTitle": "New cars from Europe",
+   "euLead": "Cars sourced from European Union countries. Check these points before ordering.",
+   "euBlocks": [
+    [
+     "Price and taxes",
+     "Ask whether the quoted price excludes European VAT and which Armenian import charges are included."
+    ],
+    [
+     "Delivery route",
+     "Ask which route the car will take and the expected arrival date."
+    ],
+    [
+     "Documents",
+     "Ask for the VIN, invoice and certificate of conformity before paying."
+    ],
+    [
+     "Charging",
+     "European electric cars use Type 2 and CCS2 connectors. Check that your chargers match."
+    ],
+    [
+     "Warranty",
+     "Ask whether the manufacturer warranty applies in Armenia and who covers repairs."
+    ]
+   ],
+   "customsTitle": "Import rules in Armenia",
+   "checked": "Checked on 1 December 2026. Rules change, so confirm them before ordering.",
+   "customs": [
+    "The import VAT exemption for electric cars expires on 1 January 2027, according to the Ministry of Economy as reported in November 2026. The standard VAT rate is 20%.",
+    "No decision on 2027 customs benefits for electric cars had been adopted at the time of the check.",
+    "For 2026 Armenia had a quota of 20,000 electric cars free of customs duty.",
+    "Only left-hand-drive cars can be registered.",
+    "Registration needs customs clearance, technical inspection, insurance, your ID and the vehicle origin certificate."
+   ]
+  }
+ }
+}
