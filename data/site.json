@@ -43,7 +43,7 @@
    "color": "#c9d2dc",
    "src": "https://en.wikipedia.org/wiki/Zeekr_7X",
    "visible": true,
-   "featured": true,
+   "featured": false,
    "price": "",
    "note": {
     "hy": "",
