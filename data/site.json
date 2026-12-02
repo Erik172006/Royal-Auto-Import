@@ -1199,5 +1199,13 @@
     "Registration needs customs clearance, technical inspection, insurance, your ID and the vehicle origin certificate."
    ]
   }
+ },
+ "admin": {
+  "users": [
+   {
+    "login": "Erik172006",
+    "role": "owner"
+   }
+  ]
  }
 }
