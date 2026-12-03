@@ -479,6 +479,41 @@
     ],
     "in": []
    }
+  },
+  {
+   "slug": "chevrolet-equinox-ev",
+   "name": "Chevrolet Equinox EV",
+   "origin": "us",
+   "body": "suv",
+   "fuel": "ev",
+   "year": 2025,
+   "trim": "",
+   "kw": null,
+   "drive": "",
+   "battery": null,
+   "range": "",
+   "erange": "",
+   "len": null,
+   "wb": null,
+   "seats": null,
+   "color": "#8b97a8",
+   "src": "",
+   "price": "20000",
+   "note": {
+    "hy": "",
+    "ru": "",
+    "en": ""
+   },
+   "visible": true,
+   "featured": true,
+   "photos": [],
+   "inside": [],
+   "spin": [],
+   "panorama": "",
+   "stock": {
+    "out": [],
+    "in": []
+   }
   }
  ],
  "texts": {
