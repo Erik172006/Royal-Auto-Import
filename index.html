@@ -216,6 +216,8 @@ header.solid,.callbar,.tray{-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 /* the four-region headline is long, so it is set a little smaller */
 @media (min-width:641px){.hero h1{max-width:18ch;font-size:clamp(2.4rem,5.2vw,4rem)}}
 .carnote{margin-top:12px;max-width:62ch;white-space:pre-line}
+.fieldhint{font-weight:500;font-size:.8rem;color:var(--muted);line-height:1.35}
+input[aria-invalid=true]{border-color:#ff6b6b!important}
 </style>
 </head>
 <body>
@@ -234,6 +236,6 @@ header.solid,.callbar,.tray{-webkit-backdrop-filter:blur(18px) saturate(1.5)}
 <div class="tray" id="tray" hidden><b id="trayText"></b><button type="button" class="btn primary" id="doCompare"></button><button type="button" class="btn" id="clearTray"></button></div>
 <div class="callbar"><a href="#home" data-tab-link="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-t="mHome"></span></a><a href="#cars" data-tab-link="cars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 16v3H3v-7l2-6h14l2 6v7h-2v-3zm1.5-4h11L16 8H8zM6 13.5v1h3v-1zm9 0v1h3v-1z"/></svg><span data-t="mCars"></span></a><a href="tel:+37493588558" class="call"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M6.600 3l3 .5 1 4.500-2 1.500a12 12 0 006 6l1.500-2 4.500 1 .5 3-2.500 3C10.500 20 4 13.500 3.500 5.500z"/></svg><span data-t="mCall"></span></a><a href="#order" data-tab-link="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M5 3h14v18H5zm3 4v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/></svg><span data-t="mOrder"></span></a><a href="#contacts" data-tab-link="contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a7 7 0 017 7c0 5-7 13-7 13S5 14 5 9a7 7 0 017-7zm0 4.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg><span data-t="mContacts"></span></a></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<script>fetch("data/site.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){window.SITE=d},function(){}).then(function(){var s=document.createElement("script");s.src="app.js?v=3e6fc1de4d";document.body.appendChild(s)})</script>
+<script>fetch("data/site.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){window.SITE=d},function(){}).then(function(){var s=document.createElement("script");s.src="app.js?v=3000a2295c";document.body.appendChild(s)})</script>
 </body>
 </html>

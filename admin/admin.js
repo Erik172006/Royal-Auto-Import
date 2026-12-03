@@ -24,6 +24,20 @@ const GROUPS = {
 const FILE = "data/site.json";
 const S = { token: "", owner: "", repo: "", branch: "main", data: null, schema: null, local: {}, dirty: false, login: "", role: "viewer", tab: "info", tabFor: "", chip: "all", wid: 0 };
 const can = p => PERMS[S.role].includes(p);
+const ICONS = {
+  overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  cars: '<path d="M5 16l1.6-5a2 2 0 0 1 1.9-1.4h7a2 2 0 0 1 1.9 1.4L19 16"/><rect x="3" y="16" width="18" height="4" rx="1.5"/><path d="M6.5 18h.01M17.5 18h.01"/>',
+  company: '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4"/>',
+  texts: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  history: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.9.8 3 2.7 3 5.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+const pageHead = (title, sub, right = "") => `<div class="pagehead"><div><h1>${title}</h1>${sub ? `<p class="muted">${sub}</p>` : ""}</div>${right}</div>`;
 
 /* ---------- text cleaning ---------- */
 const clean = (v, max = 300, multi = false) => {
@@ -111,7 +125,7 @@ function newSlug(name) {
   return s;
 }
 const emptyCar = () => ({ slug: "", name: "", origin: "kr", body: "suv", fuel: "petrol", year: null, trim: "", kw: null, drive: "", battery: null, range: "", erange: "", len: null, wb: null, seats: null,
-  color: "#8b97a8", src: "", price: "", note: { hy: "", ru: "", en: "" }, visible: true, featured: false, photos: [], inside: [], spin: [], panorama: "", stock: { out: [], in: [] } });
+  color: "#8b97a8", src: "", price: "", note: { hy: "", ru: "", en: "" }, visible: true, featured: false, show360: true, photos: [], inside: [], spin: [], panorama: "", stock: { out: [], in: [] } });
 const wm = f => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f) + "?width=320";
 const photoSrc = p => S.local[p] || "../" + p;
 const ownCount = c => (c.photos || []).length + (c.inside || []).length;
@@ -186,7 +200,7 @@ function carFromForm(f) {
   c.color = /^#[0-9a-f]{6}$/i.test(v("color")) ? v("color").toLowerCase() : "#8b97a8";
   const src = clean(v("src"), 600); c.src = cleanUrl(src); if (src && !c.src) errors.push("The source link must start with https:// and contain no spaces.");
   c.note = {}; for (const l in LANGS) c.note[l] = clean(v("note_" + l), 1500, true);
-  c.visible = f.elements.visible.checked; c.featured = f.elements.featured.checked;
+  c.visible = f.elements.visible.checked; c.featured = f.elements.featured.checked; c.show360 = f.elements.show360.checked;
   return [c, errors];
 }
 
@@ -214,24 +228,25 @@ function renderPhotos() {
 const screens = {
   overview() {
     const cs = S.data.cars, shown = cs.filter(c => c.visible !== false).length, none = cs.filter(c => !ownCount(c)), with360 = cs.filter(c => (c.spin || []).length || c.panorama).length;
+    const tile = (href, icon, title, text) => `<a class="tile" href="${href}"><span class="tileic">${ic(icon)}</span><b>${title}</b><small>${text}</small></a>`;
     const todo = none.slice(0, 6).map(c => `<li><a href="#car/${esc(c.slug)}"><b>${esc(c.name)}</b></a><small>needs its own photos</small><a class="btn" href="#car/${esc(c.slug)}">Add photos</a></li>`).join("");
-    return `<h1>Hello, ${esc(S.login)}</h1><p class="muted">You are signed in as <b>${esc(ROLES[S.role][0])}</b>. ${esc(ROLES[S.role][1])}</p>
+    return `${pageHead("Hello, " + esc(S.login), `You are signed in as <b>${esc(ROLES[S.role][0])}</b>. ${esc(ROLES[S.role][1])}`)}
       <div class="stats"><div class="stat"><b>${shown}</b><span>cars on the website</span></div><div class="stat"><b>${cs.length - shown}</b><span>hidden cars</span></div><div class="stat"><b>${none.length}</b><span>without own photos</span></div><div class="stat"><b>${with360}</b><span>with 360° photos</span></div></div>
-      <div class="row">${can("cars") ? '<a class="btn main" href="#car/new">+ Add a new car</a>' : ""}<a class="btn" href="#cars">All cars</a><a class="btn" href="#company">Company details</a><a class="btn" href="#texts/hy">Page texts</a></div>
+      <h2>What do you want to do?</h2>
+      <div class="tiles">${can("cars") ? tile("#car/new", "plus", "Add a new car", "Name, photos and 360° views") : ""}${tile("#cars", "cars", "Cars", "Change prices and photos, hide a car")}${tile("#company", "company", "Company details", "Phone, logo, address, hours")}${tile("#texts/hy", "texts", "Page texts", "All the other words on the website")}${tile("#history", "history", "History", "Go back to an earlier version")}${can("users") ? tile("#users", "users", "Users", "Add people and choose their role") : ""}</div>
       ${todo ? `<section class="card"><h2>To do</h2><ul class="plain">${todo}</ul>${none.length > 6 ? `<p class="muted">and ${none.length - 6} more cars.</p>` : ""}</section>` : ""}
-      <section class="card"><h2>How it works</h2><ol class="steps"><li><b>Change something</b> and press Save. Photos are saved as soon as you add them.</li><li><b>Wait about a minute.</b> The grey bar at the top shows "Publishing…" and then "Live on the website".</li><li><b>Made a mistake?</b> Open History and press Restore on an earlier version.</li></ol></section>`;
+      <section class="card"><h2>How it works</h2><ol class="steps"><li><b>Change something</b> and press Save. Photos are saved as soon as you add them.</li><li><b>Wait about a minute.</b> The bar at the top shows "Publishing…" and then "Live on the website".</li><li><b>Made a mistake?</b> Open History and press Restore on an earlier version.</li></ol></section>`;
   },
   cars() {
     const cs = S.data.cars, ed = can("cars");
     const rows = cs.map(c => {
-      const own = ownCount(c), thumb = c.photos?.[0] ? `<img src="${esc(photoSrc(c.photos[0]))}" alt="">` : c.stock?.out?.length ? `<img src="${esc(wm(c.stock.out[0]))}" data-more="${esc(JSON.stringify(c.stock.out.slice(1)))}" alt="">` : `<span class="nophoto">No photo</span>`;
+      const own = ownCount(c), thumb = c.photos?.[0] ? `<img class="thumb" src="${esc(photoSrc(c.photos[0]))}" alt="">` : c.stock?.out?.length ? `<img class="thumb" src="${esc(wm(c.stock.out[0]))}" data-more="${esc(JSON.stringify(c.stock.out.slice(1)))}" alt="">` : `<span class="thumb nophoto">No photo</span>`;
       const vis = c.visible !== false;
-      return `<li class="car" data-name="${esc(c.name.toLowerCase())}" data-vis="${vis ? 1 : 0}" data-own="${own ? 1 : 0}">${thumb}<div class="grow"><a href="#car/${esc(c.slug)}"><b>${esc(c.name)}</b></a><small>${esc(REGIONS[c.origin] || "")} · ${esc(FUELS[c.fuel] || "")} · ${esc(c.price || "Price on request")}</small><span class="badges">${own ? `<i class="badge ok">${own} photos</i>` : '<i class="badge warn">Sample photos only</i>'}${(c.spin || []).length ? '<i class="badge ok">360° outside</i>' : ""}${c.panorama ? '<i class="badge ok">360° inside</i>' : ""}${c.featured ? '<i class="badge">On home page</i>' : ""}</span></div><label class="switch"><input type="checkbox" data-a="toggle" data-slug="${esc(c.slug)}" data-key="visible"${vis ? " checked" : ""}${ed ? "" : " disabled"} aria-label="Show ${esc(c.name)} on the website"><span>On website</span></label><a class="btn" href="#car/${esc(c.slug)}">${ed ? "Edit" : "Open"}</a></li>`;
+      return `<li class="car" data-name="${esc(c.name.toLowerCase())}" data-vis="${vis ? 1 : 0}" data-own="${own ? 1 : 0}"><a class="coverlink" href="#car/${esc(c.slug)}" aria-label="${esc(c.name)}">${thumb}</a><div class="carbody"><a class="carname" href="#car/${esc(c.slug)}">${esc(c.name)}</a><small>${esc(REGIONS[c.origin] || "")} · ${esc(FUELS[c.fuel] || "")} · ${esc(c.price || "Price on request")}</small><span class="badges">${own ? `<i class="badge ok">${own} photos</i>` : '<i class="badge warn">Sample photos only</i>'}${c.show360 === false ? '<i class="badge warn">360° off</i>' : `${(c.spin || []).length ? '<i class="badge ok">360° outside</i>' : ""}${c.panorama ? '<i class="badge ok">360° inside</i>' : ""}`}${c.featured ? '<i class="badge">Home page</i>' : ""}</span></div><div class="carfoot"><label class="switch"><input type="checkbox" data-a="toggle" data-slug="${esc(c.slug)}" data-key="visible"${vis ? " checked" : ""}${ed ? "" : " disabled"} aria-label="Show ${esc(c.name)} on the website"><span>On website</span></label><a class="btn" href="#car/${esc(c.slug)}">${ed ? "Edit" : "Open"}</a></div></li>`;
     }).join("");
     const n = f => cs.filter(f).length, chip = (k, l, c) => `<button type="button" class="chip" data-a="chip" data-chip="${k}" aria-pressed="${S.chip === k}">${l} <small>${c}</small></button>`;
-    return `<div class="title"><h1>Cars <small>${cs.length}</small></h1>${ed ? '<a class="btn main" href="#car/new">+ Add a new car</a>' : ""}</div>${readonly("cars")}
-      <div class="chips">${chip("all", "All", cs.length)}${chip("shown", "On website", n(c => c.visible !== false))}${chip("hidden", "Hidden", n(c => c.visible === false))}${chip("nophoto", "Need photos", n(c => !ownCount(c)))}</div>
-      <input type="search" id="find" placeholder="Find a car by name" aria-label="Find a car by name">${rows ? `<ul class="cars">${rows}</ul>` : '<p class="card">No cars yet. Add the first one.</p>'}`;
+    return `${pageHead(`Cars <small>${cs.length}</small>`, "Every car on the website. Switch a car off to hide it, or open it to change photos and details.", ed ? `<a class="btn main" href="#car/new">${ic("plus")} Add a new car</a>` : "")}${readonly("cars")}
+      <div class="toolbar"><div class="chips">${chip("all", "All", cs.length)}${chip("shown", "On website", n(c => c.visible !== false))}${chip("hidden", "Hidden", n(c => c.visible === false))}${chip("nophoto", "Need photos", n(c => !ownCount(c)))}</div><input type="search" id="find" placeholder="Find a car by name" aria-label="Find a car by name"></div>${rows ? `<ul class="carsgrid">${rows}</ul>` : '<p class="card">No cars yet. Add the first one.</p>'}`;
   },
   car(id) {
     const isNew = id === "new", i = isNew ? -1 : findCar(id);
@@ -241,11 +256,12 @@ const screens = {
     const T = [["info", "Main info"], ["specs", "Specifications"]]; if (!isNew) T.push(["photos", "Photos"], ["spin", "360° views"]); T.push(["text", "Description"]); if (!isNew) T.push(["more", "More"]);
     const drives = DRIVES[c.drive] ? DRIVES : { ...DRIVES, [c.drive]: c.drive };
     const info = `<h2>Main information</h2><div class="grid">${fld("Car name", "name", c.name, { req: 1, max: 80, ph: "Kia Sportage Hybrid" })}${select("Comes from", "origin", REGIONS, c.origin, "The country the car is imported from.")}${select("Body type", "body", BODIES, c.body)}${select("Engine type", "fuel", FUELS, c.fuel)}${fld("Price", "price", c.price, { max: 60, ph: "From $31,000", help: 'Write it as visitors should see it. Empty shows "Price on request".' })}${num("Model year", "year", { ph: "2025" })}${fld("Version / trim", "trim", c.trim, { max: 80, ph: "Prestige 2.0" })}</div>
-      <h2>Visibility</h2><div class="checks"><label class="switch"><input type="checkbox" name="visible"${c.visible ? " checked" : ""}><span>Show on the website</span></label><label class="switch"><input type="checkbox" name="featured"${c.featured ? " checked" : ""}><span>Show on the home page <small>(up to 6 cars)</small></span></label></div>${isNew ? '<p class="info">After you press "Add car" you can add photos and 360° views.</p>' : ""}`;
+      <h2>Visibility</h2><div class="checks"><label class="switch"><input type="checkbox" name="visible"${c.visible ? " checked" : ""}><span>Show on the website</span></label><label class="switch"><input type="checkbox" name="featured"${c.featured ? " checked" : ""}><span>Show on the home page <small>(up to 6 cars)</small></span></label><label class="switch"><input type="checkbox" name="show360"${c.show360 !== false ? " checked" : ""}><span>Show the 360° views <small>(turn off to hide the 3D and 360° tabs for this car; photos stay)</small></span></label></div>${isNew ? '<p class="info">After you press "Add car" you can add photos and 360° views.</p>' : ""}`;
     const specs = `<h2>Specifications <small>leave empty if you do not know</small></h2><div class="grid">${num("Power (kW)", "kw")}${select("Drive", "drive", drives, c.drive)}${num("Battery (kWh)", "battery", { help: "Electric and hybrid cars only." })}${fld("Range", "range", c.range, { ph: "570 km (WLTP)" })}${fld("Electric-only range", "erange", c.erange, { ph: "90 km" })}${num("Length (mm)", "len", { ph: "4750" })}${num("Wheelbase (mm)", "wb", { ph: "2850" })}${num("Seats", "seats")}${fld("Colour of the 3D model", "color", c.color, { type: "color" })}${fld("Link to the specification source", "src", c.src, { type: "url", ph: "https://", wide: 1 })}</div>`;
     const text = `<h2>Description <small>optional, shown on the car page</small></h2>${tabs("lang", Object.entries(LANGS), "hy")}${Object.entries(LANGS).map(([l, n]) => panel("lang", l, "hy", area(`Description in ${n}`, "note_" + l, c.note?.[l] || "", 6))).join("")}`;
     const showSave = ed && ["info", "specs", "text"].includes(tab);
-    return `<a class="back" href="#cars">← All cars</a><div class="title"><h1>${isNew ? "Add a new car" : esc(c.name)}</h1>${isNew ? "" : `<span class="badges">${c.visible ? '<i class="badge ok">On website</i>' : '<i class="badge warn">Hidden</i>'}${c.featured ? '<i class="badge">On home page</i>' : ""}</span>`}</div>${readonly("cars")}${tabs("car", T, tab)}
+    const own = ownCount(c), step = (ok, text) => `<li class="${ok ? "done" : ""}">${ok ? ic("check") : '<i class="dot"></i>'}${text}</li>`;
+    return `<a class="back" href="#cars">← All cars</a>${pageHead(isNew ? "Add a new car" : esc(c.name), isNew ? "Fill in the main information first. You can add photos and 360° views after the car is saved." : `<span class="badges">${c.visible ? '<i class="badge ok">On website</i>' : '<i class="badge warn">Hidden</i>'}${c.featured ? '<i class="badge">On home page</i>' : ""}${c.show360 === false ? '<i class="badge warn">360° off</i>' : ""}</span>`)}${isNew ? "" : `<ul class="checklist">${step(!!c.name, "Main info")}${step(own > 0, own ? own + " photos" : "Add photos")}${step((c.spin || []).length > 0, "360° outside")}${step(!!c.panorama, "360° inside")}${step(!!(c.note?.hy || c.note?.ru || c.note?.en), "Description")}</ul>`}${readonly("cars")}${tabs("car", T, tab)}
       <form id="carform" data-form="car" data-id="${esc(id)}" novalidate><fieldset class="plain"${ed ? "" : " disabled"}>${panel("car", "info", tab, `<div class="card">${info}</div>`)}${panel("car", "specs", tab, `<div class="card">${specs}</div>`)}${panel("car", "text", tab, `<div class="card">${text}</div>`)}</fieldset></form>
       ${isNew ? "" : `${panel("car", "photos", tab, "", "panel-photos")}${panel("car", "spin", tab, "", "panel-spin")}${panel("car", "more", tab, "", "panel-more")}`}
       ${ed ? `<div id="savebar" class="savebar"${showSave ? "" : " hidden"}><button class="btn main" form="carform">${isNew ? "Add car" : "Save changes"}</button><span id="dirty" class="dirty" hidden>You have unsaved changes</span><a href="#cars">Cancel</a></div>` : ""}`;
@@ -254,7 +270,7 @@ const screens = {
     const co = S.data.company, T = S.data.texts, ed = can("company");
     const gen = `<h2>Contact and logo</h2><div class="grid">${fld("Company name", "name", co.name, { req: 1, max: 60 })}${fld("Phone number", "phone", co.phone, { req: 1, mode: "tel", max: 24, ph: "+374 93 588558", help: "Used for every Call and SMS button on the website." })}${fld("Logo: big word", "logoTop", co.logoTop, { req: 1, max: 12, ph: "ROYAL" })}${fld("Logo: small words", "logoBottom", co.logoBottom, { max: 18, ph: "AUTO IMPORT" })}${fld("Map link", "map", co.map || "", { type: "url", ph: "https://", help: "Empty: the map searches for the English address." })}${fld("Business directory link", "listing", co.listing || "", { type: "url", ph: "https://", help: "Empty: the link is hidden." })}</div>`;
     const langs = Object.entries(LANGS).map(([l, n]) => panel("co", l, "gen", `<h2>Texts in ${n}</h2><p class="muted">Address, hours and short descriptions shown on the website in ${n}.</p><div class="grid">${S.schema.company.map(f => fld(f.label, `t_${l}_${f.key}`, T[l][f.key] ?? "", { max: 250, wide: 1 })).join("")}</div>`)).join("");
-    return `<h1>Company details</h1>${readonly("company")}${tabs("co", [["gen", "Contact and logo"], ["hy", "Armenian"], ["ru", "Russian"], ["en", "English"]], "gen")}<form data-form="company" novalidate><fieldset class="plain"${ed ? "" : " disabled"}><div class="card">${panel("co", "gen", "gen", gen)}${langs}</div></fieldset>${ed ? '<div class="savebar"><button class="btn main">Save changes</button><span class="dirty" hidden>You have unsaved changes</span></div>' : ""}</form>`;
+    return `${pageHead("Company details", "The name, phone, logo, address and opening hours shown on the website.")}${readonly("company")}${tabs("co", [["gen", "Contact and logo"], ["hy", "Armenian"], ["ru", "Russian"], ["en", "English"]], "gen")}<form data-form="company" novalidate><fieldset class="plain"${ed ? "" : " disabled"}><div class="card">${panel("co", "gen", "gen", gen)}${langs}</div></fieldset>${ed ? '<div class="savebar"><button class="btn main">Save changes</button><span class="dirty" hidden>You have unsaved changes</span></div>' : ""}</form>`;
   },
   texts(l) {
     l = LANGS[l] ? l : "hy"; const ed = can("texts");
@@ -267,19 +283,19 @@ const screens = {
       return `<fieldset class="wide pairs" data-key="${s.key}"><legend>${esc(s.label)}</legend>${v.map((p, n) => row(s.key, n, p)).join("")}<button type="button" class="btn" data-a="addpair">+ Add another</button></fieldset>`;
     }).join("")}</div></details>`).join("");
     const src = [...S.data.sources, ["", ""]].map((s, n) => `<div class="grid">${fld("Source name", `s_${n}_0`, s[0])}${fld("Link", `s_${n}_1`, s[1], { type: "url", ph: "https://" })}</div>`).join("");
-    return `<h1>Page texts</h1>${readonly("texts")}<p class="muted">Open a group to change its texts. Each language is saved separately. {name}, {phone}, {short}, {full} and {hours} are filled in from Company details.</p><div class="tabs">${Object.entries(LANGS).map(([k, n]) => `<a href="#texts/${k}"${k === l ? ' aria-current="true"' : ""}>${n}</a>`).join("")}</div>
+    return `${pageHead("Page texts", "Open a group to change its texts. Each language is saved separately. {name}, {phone}, {short}, {full} and {hours} are filled in from Company details.")}${readonly("texts")}<div class="tabs">${Object.entries(LANGS).map(([k, n]) => `<a href="#texts/${k}"${k === l ? ' aria-current="true"' : ""}>${n}</a>`).join("")}</div>
       <form data-form="texts" data-l="${l}"><fieldset class="plain"${ed ? "" : " disabled"}>${groups}</fieldset>${ed ? `<div class="savebar"><button class="btn main">Save ${LANGS[l]} texts</button><span class="dirty" hidden>You have unsaved changes</span></div>` : ""}</form>
       <form data-form="sources"><fieldset class="plain"${ed ? "" : " disabled"}><details class="card"><summary>Sources shown under the import rules (all languages)</summary>${src}${ed ? '<button class="btn main">Save sources</button>' : ""}</details></fieldset></form>`;
   },
   async history() {
     const list = await (await gh(`${repoPath()}/commits?path=${FILE}&sha=${encodeURIComponent(S.branch)}&per_page=40`)).json(), ed = can("restore");
     const rows = list.map((c, n) => `<li><div class="grow"><b>${esc(c.commit.message.split("\n")[0])}</b><small>${esc(new Date(c.commit.author.date).toLocaleString("en-GB", { timeZone: "Asia/Yerevan", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }))} · ${esc(c.author?.login || c.commit.author.name || "")}</small></div>${n === 0 ? '<small>current</small>' : ed ? `<button class="btn" data-a="restore" data-sha="${esc(c.sha)}">Restore</button>` : ""}</li>`).join("");
-    return `<div class="title"><h1>History</h1></div><p class="muted">Every save is kept in GitHub. Times are Yerevan time. Press Restore to put an earlier version back. People and users added later stay as they are. Photos you delete stay stored, so an old version brings them back.</p>${rows ? `<ul class="cars hist">${rows}</ul>` : '<p class="card">No earlier versions yet.</p>'}`;
+    return `${pageHead("History", "Every save is kept. Times are Yerevan time. Press Restore to put an earlier version back. The list of users stays as it is.")}${rows ? `<ul class="rows hist">${rows}</ul>` : '<p class="card">No earlier versions yet.</p>'}`;
   },
   users() {
     const list = S.data.admin?.users || [];
-    const rows = list.map(u => `<li class="user"><div class="grow"><b>${esc(u.login)}</b>${u.login.toLowerCase() === S.login.toLowerCase() ? ' <i class="badge">you</i>' : ""}</div><select data-a="role" data-login="${esc(u.login)}" aria-label="Role of ${esc(u.login)}">${Object.entries(ROLES).map(([k, [n]]) => `<option value="${k}"${k === u.role ? " selected" : ""}>${n}</option>`).join("")}</select><button class="btn bad" data-a="rmuser" data-login="${esc(u.login)}">Remove</button></li>`).join("");
-    return `<h1>Users</h1><p class="muted">People who can use this admin, and what each one may do.</p>${rows ? `<ul class="cars">${rows}</ul>` : '<p class="card">Nobody is added yet.</p>'}
+    const rows = list.map(u => `<li class="user"><span class="avatar">${esc(u.login.slice(0, 1).toUpperCase())}</span><div class="grow"><b>${esc(u.login)}</b>${u.login.toLowerCase() === S.login.toLowerCase() ? ' <i class="badge">you</i>' : ""}</div><select data-a="role" data-login="${esc(u.login)}" aria-label="Role of ${esc(u.login)}">${Object.entries(ROLES).map(([k, [n]]) => `<option value="${k}"${k === u.role ? " selected" : ""}>${n}</option>`).join("")}</select><button class="btn bad" data-a="rmuser" data-login="${esc(u.login)}">Remove</button></li>`).join("");
+    return `${pageHead("Users", "People who can use this admin, and what each one may do.")}${rows ? `<ul class="rows">${rows}</ul>` : '<p class="card">Nobody is added yet.</p>'}
       <form class="card" data-form="adduser"><h2>Add a person</h2><div class="grid">${fld("GitHub user name", "login", "", { req: 1, max: 39, ph: "john-smith", help: "Their name on GitHub (github.com/…)." })}${select("Role", "role", Object.fromEntries(Object.entries(ROLES).map(([k, v]) => [k, v[0]])), "editor")}</div><button class="btn main">Add person</button></form>
       <section class="card"><h2>How to give a new person access</h2><ol class="steps"><li>On GitHub open the repository, then <b>Settings → Collaborators → Add people</b>, and invite them by their GitHub name. They accept the invitation (they get an email).</li><li>They create their own access key: GitHub <b>Settings → Developer settings → Fine-grained tokens</b>, for this one repository only, with <b>Contents: Read and write</b>.</li><li>Add their GitHub name here and choose a role.</li><li>They open the admin address and sign in with the repository name and their own key.</li></ol></section>
       <section class="card"><h2>What each role can do</h2><ul class="plain">${Object.values(ROLES).map(([n, d]) => `<li><b>${esc(n)}</b><small>${esc(d)}</small></li>`).join("")}</ul><p class="info">Roles control what this admin shows. They are a guide for your staff, not a lock: a person who has a GitHub key for the repository can technically change files in GitHub itself. Give keys only to people you trust, and remove people you no longer work with.</p></section>`;
@@ -417,13 +433,13 @@ document.addEventListener("error", e => {
   const i = e.target; if (!(i instanceof HTMLImageElement) || !i.dataset.more) return;
   const rest = JSON.parse(i.dataset.more);
   if (rest.length) { i.dataset.more = JSON.stringify(rest.slice(1)); i.src = wm(rest[0]); }
-  else { const n = document.createElement("span"); n.className = "nophoto"; n.textContent = "Sample photo"; i.replaceWith(n); }
+  else { const n = document.createElement("span"); n.className = "thumb nophoto"; n.textContent = "Sample photo"; i.replaceWith(n); }
 }, true);
 
 /* ---------- sign in ---------- */
 let repoAdmin = false;
 const isRepoAdmin = async () => repoAdmin;
-function setWho() { $("#who").textContent = S.login; $("#role").textContent = ROLES[S.role][0]; $("#navUsers").hidden = !can("users"); }
+function setWho() { document.querySelectorAll("#nav a:not(:has(svg))").forEach(a => a.insertAdjacentHTML("afterbegin", ic(a.dataset.nav))); $("#who").textContent = S.login; $("#role").textContent = ROLES[S.role][0]; $("#navUsers").hidden = !can("users"); }
 function guessRepo() {
   const m = location.hostname.match(/^([^.]+)\.github\.io$/); if (!m) return "";
   const part = location.pathname.split("/").filter(Boolean)[0];

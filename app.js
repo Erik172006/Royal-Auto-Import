@@ -48,7 +48,7 @@ en:{hatchback:"Hatchback",wagon:"Wagon",minivan:"Minivan",pickup:"Pickup",diesel
  seeCars:"See new cars",call:"Call",hours:"Opening hours",closes:"11:00–00:00",address:"Address",short:"58/2 Arno Babajanyan St., Yerevan",full:"58/2 Arno Babajanyan St., Yerevan 0064, Armenia (Malatia-Sebastia district)",
  cn:"China",us:"USA",from_cn:"From China",from_us:"From the USA",models:"Models",all:"All",sedan:"Sedan",suv:"SUV",ev:"Electric",phev:"Plug-in hybrid",erev:"Range-extended electric",hybrid:"Hybrid",petrol:"Petrol",
  search:"Search make or model",sort:"Sort",byName:"By name",byPower:"Most powerful first",found:"Found",saved:"Saved",save:"Save",compare:"Compare",selected:"Selected",clear:"Clear",max3:"You can compare up to 3 cars",empty:"No cars match. Change the filters or call us.",reset:"Clear filters",
- onRequest:"Price on request",details:"View car and 360°",demoTag:"3D preview",
+ onRequest:"Price on request",details:"View car and 360°",detailsPlain:"View car",phoneHint:"Format: +374 91 123456 (8 digits after +374). Start: 33, 43, 91, 96, 99, 41, 44, 55, 95, 49, 77, 93, 94, 98.",nameHint:"Letters only. No numbers or links.",budgetHint:"Numbers only, for example 400.000",demoTag:"3D preview",
  origin:"Sourcing region",body:"Body",fuel:"Powertrain",year:"Model year",version:"Version shown",power:"Power",drive:"Drive",battery:"Battery",range:"Range",erange:"Electric-only range",length:"Length",wheelbase:"Wheelbase",seats:"Seats",specs:"Specifications",source:"Specification source",specNote:"Figures depend on market and trim. Confirm them for the exact car before you order.",askCar:"Ask about this car",similar:"More cars from the same region",
  hintOut:"Drag to turn the car",hintIn:"Drag to look around",demoOut:"3D demonstration. The shape is simplified and is not the real model.",demoIn:"3D demonstration cabin. It is not the interior of this model.",realMedia:"Photos of this car",spinOn:"Auto-rotate",zoomIn:"Zoom in",zoomOut:"Zoom out",fullscreen:"Full screen",colour:"Preview colour",trim:"Seat colour",seatDriver:"Driver seat",seatPass:"Front passenger",seatRear:"Rear seat",noGl:"3D view is not available in this browser.",loading:"Loading 360° photo…",loadFail:"The 360° photo could not be loaded.",
  featured:"Popular models to ask about",allCars:"All new cars",cnShort:"Electric, plug-in and petrol models from Chinese brands.",usShort:"New cars in American-market versions.",
@@ -95,7 +95,7 @@ ru:{hatchback:"Хэтчбек",wagon:"Универсал",minivan:"Минивэ�
  seeCars:"Смотреть новые авто",call:"Позвонить",hours:"Часы работы",closes:"11:00–00:00",address:"Адрес",short:"ул. Арно Бабаджаняна, 58/2, Ереван",full:"Армения, 0064, Ереван, ул. Арно Бабаджаняна, здание 58/2 (адм. район Малатия-Себастия)",
  cn:"Китай",us:"США",from_cn:"Из Китая",from_us:"Из США",models:"Моделей",all:"Все",sedan:"Седан",suv:"Кроссовер / SUV",ev:"Электромобиль",phev:"Подключаемый гибрид",erev:"Электро с генератором",hybrid:"Гибрид",petrol:"Бензин",
  search:"Поиск по марке или модели",sort:"Сортировка",byName:"По названию",byPower:"Сначала мощные",found:"Найдено",saved:"Избранное",save:"В избранное",compare:"Сравнить",selected:"Выбрано",clear:"Очистить",max3:"Сравнить можно не более 3 машин",empty:"Подходящих машин нет. Измените фильтры или позвоните нам.",reset:"Сбросить фильтры",
- onRequest:"Цена по запросу",details:"Смотреть авто и 360°",demoTag:"3D-превью",
+ onRequest:"Цена по запросу",details:"Смотреть авто и 360°",detailsPlain:"Смотреть авто",phoneHint:"Формат: +374 91 123456 (8 цифр после +374). Начало: 33, 43, 91, 96, 99, 41, 44, 55, 95, 49, 77, 93, 94, 98.",nameHint:"Только буквы. Без цифр и ссылок.",budgetHint:"Только цифры, например 400.000",demoTag:"3D-превью",
  origin:"Регион заказа",body:"Кузов",fuel:"Силовая установка",year:"Модельный год",version:"Показанная версия",power:"Мощность",drive:"Привод",battery:"Батарея",range:"Запас хода",erange:"Запас хода на электротяге",length:"Длина",wheelbase:"Колёсная база",seats:"Мест",specs:"Характеристики",source:"Источник характеристик",specNote:"Цифры зависят от рынка и комплектации. Перед заказом проверьте их для конкретной машины.",askCar:"Спросить об этой машине",similar:"Другие машины из того же региона",
  hintOut:"Потяните, чтобы повернуть машину",hintIn:"Потяните, чтобы осмотреться",demoOut:"3D-демонстрация. Форма упрощена и не повторяет настоящую модель.",demoIn:"3D-демонстрация салона. Это не интерьер данной модели.",realMedia:"Фотографии этой машины",spinOn:"Автоповорот",zoomIn:"Приблизить",zoomOut:"Отдалить",fullscreen:"На весь экран",colour:"Цвет для просмотра",trim:"Цвет сидений",seatDriver:"Место водителя",seatPass:"Пассажир спереди",seatRear:"Задний ряд",noGl:"3D-просмотр недоступен в этом браузере.",loading:"Загружается фото 360°…",loadFail:"Не удалось загрузить фото 360°.",
  featured:"Популярные модели",allCars:"Все новые авто",cnShort:"Электромобили, гибриды и бензиновые модели китайских брендов.",usShort:"Новые машины в версиях для американского рынка.",
@@ -142,7 +142,7 @@ hy:{hatchback:"Հեչբեք",wagon:"Ունիվերսալ",minivan:"Մինիվե�
  seeCars:"Դիտել նոր մեքենաները",call:"Զանգահարել",hours:"Աշխատաժամեր",closes:"11:00–00:00",address:"Հասցե",short:"Առնո Բաբաջանյան 58/2, Երևան",full:"Հայաստան, 0064, Երևան, Առնո Բաբաջանյան փ., 58/2 շենք (Մալաթիա-Սեբաստիա վարչական շրջան)",
  cn:"Չինաստան",us:"ԱՄՆ",from_cn:"Չինաստանից",from_us:"ԱՄՆ-\u2060ից",models:"Մոդելներ",all:"Բոլորը",sedan:"Սեդան",suv:"Ամենագնաց",ev:"Էլեկտրական",phev:"Լիցքավորվող հիբրիդ",erev:"Էլեկտրական՝ գեներատորով",hybrid:"Հիբրիդ",petrol:"Բենզին",
  search:"Որոնել մակնիշով կամ մոդելով",sort:"Դասավորել",byName:"Ըստ անվան",byPower:"Նախ հզորները",found:"Գտնված",saved:"Պահվածներ",save:"Պահել",compare:"Համեմատել",selected:"Ընտրված",clear:"Մաքրել",max3:"Կարելի է համեմատել առավելագույնը 3 մեքենա",empty:"Համապատասխան մեքենա չկա։ Փոխեք ընտրությունը կամ զանգահարեք մեզ։",reset:"Մաքրել ընտրությունը",
- onRequest:"Գինը՝ ըստ հարցման",details:"Դիտել մեքենան և 360°",demoTag:"3D նախադիտում",
+ onRequest:"Գինը՝ ըստ հարցման",details:"Դիտել մեքենան և 360°",detailsPlain:"Դիտել մեքենան",phoneHint:"Ձևաչափ՝ +374 91 123456 (8 թվանշան +374-ից հետո)։ Սկիզբ՝ 33, 43, 91, 96, 99, 41, 44, 55, 95, 49, 77, 93, 94, 98։",nameHint:"Միայն տառեր։ Առանց թվերի և հղումների։",budgetHint:"Միայն թվեր, օրինակ՝ 400.000",demoTag:"3D նախադիտում",
  origin:"Պատվերի տարածաշրջան",body:"Թափք",fuel:"Շարժիչի տեսակ",year:"Մոդելի տարի",version:"Ներկայացված տարբերակ",power:"Հզորություն",drive:"Քարշակ",battery:"Մարտկոց",range:"Վազքի պաշար",erange:"Վազք միայն էլեկտրաէներգիայով",length:"Երկարություն",wheelbase:"Անիվային բազա",seats:"Տեղեր",specs:"Տեխնիկական տվյալներ",source:"Տվյալների աղբյուր",specNote:"Թվերը կախված են շուկայից և կոմպլեկտացիայից։ Պատվիրելուց առաջ ճշտեք դրանք կոնկրետ մեքենայի համար։",askCar:"Հարցնել այս մեքենայի մասին",similar:"Այլ մեքենաներ նույն տարածաշրջանից",
  hintOut:"Քաշեք՝ մեքենան պտտելու համար",hintIn:"Քաշեք՝ շուրջը նայելու համար",demoOut:"3D ցուցադրություն։ Ձևը պարզեցված է և իրական մոդելը չէ։",demoIn:"Սրահի 3D ցուցադրություն։ Սա այս մոդելի սրահը չէ։",realMedia:"Այս մեքենայի լուսանկարները",spinOn:"Ինքնապտույտ",zoomIn:"Մոտեցնել",zoomOut:"Հեռացնել",fullscreen:"Ամբողջ էկրանով",colour:"Դիտման գույն",trim:"Նստատեղերի գույն",seatDriver:"Վարորդի տեղ",seatPass:"Առջևի ուղևոր",seatRear:"Հետևի շարք",noGl:"3D դիտումը հասանելի չէ այս դիտարկիչում։",loading:"360° լուսանկարը բեռնվում է…",loadFail:"Չհաջողվեց բեռնել 360° լուսանկարը։",
  featured:"Հայտնի մոդելներ",allCars:"Բոլոր նոր մեքենաները",cnShort:"Չինական ապրանքանիշերի էլեկտրական, հիբրիդային և բենզինային մոդելներ։",usShort:"Նոր մեքենաներ՝ ամերիկյան շուկայի տարբերակներով։",
@@ -561,7 +561,7 @@ function card(c){
   return `<article class="car" style="view-transition-name:c-${c.slug}"><a class="cover" href="#car-${c.slug}" aria-label="${esc(c.name)}">${art(c)}</a>${creditLink(c)}
   <button class="fav" type="button" data-fav="${c.slug}" aria-pressed="${favs.has(c.slug)}" aria-label="${t("save")}: ${esc(c.name)}">${favs.has(c.slug)?"♥":"♡"}</button>
   <div class="body"><h3>${esc(c.name)}</h3><div class="specs">${tags([t(c.fuel),t(c.body),power(c)])}</div>
-  <p class="price">${price(c)}</p><div class="row between"><a class="btn primary" href="#car-${c.slug}">${t("details")}</a>
+  <p class="price">${price(c)}</p><div class="row between"><a class="btn primary" href="#car-${c.slug}">${t(c.show360===false?"detailsPlain":"details")}</a>
   <label class="check"><input type="checkbox" id="cmp-${c.slug}" data-cmp="${c.slug}" ${picks.has(c.slug)?"checked":""}>${t("compare")}</label></div></div></article>`;
 }
 
@@ -584,7 +584,7 @@ const PAGES={
     <dl class="facts"><div><dt>${t("experience")}</dt><dd>${t("expVal")} <small>${t("expNote")}</small></dd></div><div><dt>${t("partner")}</dt><dd>${t("partnerVal")}</dd></div><div><dt>${t("hours")}</dt><dd>${t("closes")} <small>${t("daily")}</small></dd></div><div><dt>${t("address")}</dt><dd>${t("short")}</dd></div></dl></div></div>`
   +section(`<h2>${t("regions")}</h2>${origins()}`)
   +(CARS.length?section(`<div class="title"><h2>${t("featured")}</h2><a class="btn" href="#cars">${t("allCars")}</a></div><div class="grid">${featured().map(card).join("")}</div>`):"")
-  +(CARS.length?section(`<div class="view360 panel"><div><h2>360°</h2><p>${t("hintOut")}. ${t("hintIn")}.</p><div class="row"><a class="btn primary" href="#car-${featured()[0].slug}">${t("tabOut")} · ${t("tabIn")}</a></div></div>${art(featured()[0])}</div>`):"")
+  +(featured().some(c=>c.show360!==false)?section((f=>`<div class="view360 panel"><div><h2>360°</h2><p>${t("hintOut")}. ${t("hintIn")}.</p><div class="row"><a class="btn primary" href="#car-${f.slug}">${t("tabOut")} · ${t("tabIn")}</a></div></div>${art(f)}</div>`)(featured().find(c=>c.show360!==false))):"")
   +section(`<h2>${t("howTitle")}</h2><p class="muted">${t("howLead")}</p>${steps()}`)
   +section(customs())+cta();
  },
@@ -602,12 +602,12 @@ const PAGES={
  europe(){return country("eu");},
  order(){
   const opt=(v,l,cur)=>`<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(l)}</option>`;
-  const input=(id,k,extra="")=>`<label><span>${t(k)}</span><input id="r-${id}" data-req="${id}" value="${esc(request[id])}" ${extra}></label>`;
+  const input=(id,k,extra="")=>`<label><span>${t(k)}</span><input id="r-${id}" data-req="${id}" value="${esc(request[id])}" ${extra}><small class="fieldhint">${t(id+"Hint")}</small></label>`;
   return head(t("reqTitle"),t("reqLead"))
   +section(`<div class="two" id="form"><div>
     <label><span>${t("model")}</span><select id="r-model" data-req="model">${opt("",t("anyModel"),request.model)}${CARS.map(c=>opt(c.name,c.name,request.model)).join("")}</select></label>
     <label><span>${t("origin")}</span><select id="r-origin" data-req="origin">${opt("","—",request.origin)}${Object.keys(REGIONS).map(o=>opt(o,t(o),request.origin)).join("")}</select></label>
-    ${input("budget","budget",'inputmode="numeric"')}${input("name","name",'autocomplete="name"')}${input("phone","phone",'inputmode="tel" autocomplete="tel"')}</div>
+    ${input("budget","budget",'inputmode="numeric" maxlength="15" placeholder="400.000" autocomplete="off"')}${input("name","name",'autocomplete="name" maxlength="40"')}${input("phone","phone",'inputmode="tel" autocomplete="tel" maxlength="15" placeholder="+374 91 123456"')}</div>
     <div class="panel sticky"><b>${t("message")}</b><div class="bubble" id="msg"></div><div class="row"><button class="btn primary" type="button" data-copy="#msg">${t("copy")}</button><a class="btn" id="sms">${t("sms")}</a></div></div></div>`,"tight")
   +section(`<h2>${t("howTitle")}</h2><p class="muted">${t("howLead")}</p>${steps()}`)
   +section(checklist())+section(customs());
@@ -624,11 +624,11 @@ const PAGES={
  },
  car(c){
   const rows=[["price",c.price],["origin",t(c.origin)],["year",c.year],["version",c.trim],["body",t(c.body)],["fuel",t(c.fuel)],["power",power(c)],["drive",c.drive],["battery",c.battery&&c.battery+" kWh"],["range",c.range],["erange",c.erange],["length",c.len&&num(c.len)+" mm"],["wheelbase",c.wb&&num(c.wb)+" mm"],["seats",c.seats]].filter(r=>r[1]);
-  const tabs=[...(gallery(c,"out").length?[["photos","tabPhotos"]]:[]),...(gallery(c,"in").length?[["inside","tabInside"]]:[]),["out","tabOut"],["in","tabIn"]];
+  const tabs=[...(gallery(c,"out").length?[["photos","tabPhotos"]]:[]),...(gallery(c,"in").length?[["inside","tabInside"]]:[]),...(c.show360===false?[]:[["out","tabOut"],["in","tabIn"]])];
   const others=CARS.filter(x=>x.origin===c.origin&&x!==c).slice(0,3);
   return `<div class="pagehead car-head"><div class="wrap"><a class="back" href="#cars">← ${t("allCars")}</a><h1>${esc(c.name)}</h1><div class="specs">${tags([t("from_"+c.origin),t(c.fuel),power(c)])}</div>${c.note?.[lang]?`<p class="carnote">${esc(c.note[lang])}</p>`:""}</div></div>`
-  +section(`<div class="viewer panel"><div class="tabs" role="tablist">${tabs.map(([id,k])=>`<button type="button" role="tab" data-tab="${id}">${t(k)}</button>`).join("")}</div>
-     <div class="stage" id="stage" tabindex="0"></div><div class="tools" id="tools"></div><p class="muted" id="viewNote"></p></div>`,"tight")
+  +(tabs.length?section(`<div class="viewer panel"><div class="tabs" role="tablist">${tabs.map(([id,k])=>`<button type="button" role="tab" data-tab="${id}">${t(k)}</button>`).join("")}</div>
+     <div class="stage" id="stage" tabindex="0"></div><div class="tools" id="tools"></div><p class="muted" id="viewNote"></p></div>`,"tight"):"")
   +section(`<div class="two"><div class="panel"><h2>${t("specs")}</h2><dl class="info">${rows.map(([k,v])=>`<div><dt>${t(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
      <p class="muted">${t("specNote")} ${c.src?`<a href="${esc(c.src)}" target="_blank" rel="noopener">${t("source")}</a>`:""}</p></div>
      <div class="sticky"><div class="panel buy"><p class="price">${price(c)}</p><div class="row"><button class="btn primary" type="button" data-ask="${c.slug}">${t("askCar")}</button><a class="btn" href="${TEL}">${t("call")} ${PHONE}</a></div></div><div class="panel">${checklist()}</div></div></div>`)
@@ -664,10 +664,29 @@ function tray(){
   const on=picks.size&&route!=="compare"; $("#tray").hidden=!on; $("#trayText").textContent=`${t("selected")}: ${picks.size}/3`;
   $("#doCompare").textContent=t("compare"); $("#clearTray").textContent=t("clear"); $("#doCompare").classList.toggle("off",picks.size<2);
 }
+
+/* ---------- request form rules: name = letters only, phone = +374 and 8 digits, budget = numbers ---------- */
+const PHONE_CODES=["33","43","91","96","99","41","44","55","95","49","77","93","94","98"];
+const phoneDigits=v=>{
+  let d=String(v).replace(/\D/g,""); while(d.startsWith("374")) d=d.slice(3); if(d[0]==="0") d=d.slice(1);
+  let out=""; for(const ch of d){ const n=out+ch; if(n.length<=2){ if(PHONE_CODES.some(c=>c.startsWith(n))) out=n; } else if(out.length>=2&&out.length<8) out=n; }
+  return out;
+};
+const REQFIX={
+  name:v=>v.replace(/[^\p{L}\s'’\-]/gu,"").replace(/(https?|www)\p{L}*/giu,"").replace(/\s{2,}/g," ").replace(/^\s+/,"").slice(0,40),
+  phone:v=>{ if(!String(v).trim()) return ""; const d=phoneDigits(v); return "+374 "+d.slice(0,2)+(d.length>2?" "+d.slice(2):""); },
+  budget:v=>String(v).replace(/\D/g,"").replace(/^0+/,"").slice(0,12).replace(/\B(?=(\d{3})+(?!\d))/g,"."),
+};
+const reqOk={
+  name:v=>(v.match(/\p{L}/gu)||[]).length>=2,
+  phone:v=>phoneDigits(v).length===8,
+  budget:v=>/\d/.test(v),
+};
 function message(){
   if(!$("#msg")) return;
   const lines=[t("hello")];
-  [["model",request.model],["origin",request.origin&&t(request.origin)],["budget",request.budget],["name",request.name],["phone",request.phone]].forEach(([k,v])=>{if(v&&v.trim())lines.push(`${t(k)}: ${v.trim()}`);});
+  [["model",request.model],["origin",request.origin&&t(request.origin)],["budget",request.budget],["name",request.name],["phone",request.phone]].forEach(([k,v])=>{if(v&&v.trim()&&(!reqOk[k]||reqOk[k](v)))lines.push(`${t(k)}: ${v.trim()}`);});
+  for(const k in reqOk){const el=$("#r-"+k); if(el) el.setAttribute("aria-invalid",String(!!request[k].trim()&&!reqOk[k](request[k])&&!(k==="phone"&&request[k].trim()==="+374")));}
   $("#msg").textContent=lines.join("\n"); $("#sms").href=sms(lines.join("\n"));
 }
 
@@ -739,7 +758,8 @@ function showShot(i){
   $$("[data-shot]").forEach(b=>b.setAttribute("aria-current",+b.dataset.shot===view.index));
 }
 function openCar(c){
-  if(view.car!==c) Object.assign(view,{car:c,yaw:.72,pitch:.16,dist:7.3,spin:true,color:c.color,seat:"driver",look:[...SEATS.driver[1]],zoom:.9,tab:gallery(c,"out").length?"photos":"out"});
+  if(!$("#stage")) return;
+  if(view.car!==c) Object.assign(view,{car:c,yaw:.72,pitch:.16,dist:7.3,spin:true,color:c.color,seat:"driver",look:[...SEATS.driver[1]],zoom:.9,tab:gallery(c,"out").length?"photos":c.show360===false?"inside":"out"});
   showTab(view.tab);
   new ResizeObserver(()=>invalidate()).observe($("#stage"));
 }
@@ -830,8 +850,9 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="q"){state.q=e.target.value;catalogue();}
-  if(e.target.dataset.req){request[e.target.dataset.req]=e.target.value;message();}
+  if(e.target.dataset.req){const k=e.target.dataset.req; if(REQFIX[k]){const nv=REQFIX[k](e.target.value); if(nv!==e.target.value) e.target.value=nv;} request[k]=e.target.value;message();}
 });
+document.addEventListener("focusin",e=>{ if(e.target.id==="r-phone"&&!e.target.value){e.target.value="+374 ";request.phone="+374 ";} });
 document.addEventListener("submit",e=>e.preventDefault());
 document.addEventListener("pointermove",e=>{
   const c=e.target.closest?.(".car"); if(!c||e.pointerType!=="mouse"||calm.matches) return;
