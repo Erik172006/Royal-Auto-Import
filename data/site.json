@@ -506,7 +506,9 @@
    },
    "visible": true,
    "featured": true,
-   "photos": [],
+   "photos": [
+    "uploads/chevrolet-equinox-ev-photos-mx6to29i-01.jpg"
+   ],
    "inside": [],
    "spin": [],
    "panorama": "",
