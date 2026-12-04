@@ -22,7 +22,7 @@ const GROUPS = {
   panorama: ["360° inside", "One photo from a 360° camera. It must be twice as wide as it is tall. Visitors drag to look around.", 1],
 };
 const FILE = "data/site.json";
-const S = { token: "", owner: "", repo: "", branch: "main", data: null, schema: null, local: {}, dirty: false, login: "", role: "viewer", tab: "info", tabFor: "", chip: "all", wid: 0 };
+const S = { sha: "", head: "", tree: "", token: "", owner: "", repo: "", branch: "main", data: null, schema: null, local: {}, dirty: false, login: "", role: "viewer", tab: "info", tabFor: "", chip: "all", wid: 0 };
 const can = p => PERMS[S.role].includes(p);
 const ICONS = {
   overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -68,35 +68,57 @@ async function gh(path, { method, json, accept } = {}) {
   return r;
 }
 const repoPath = () => `/repos/${S.owner}/${S.repo}`;
+const checkData = d => { if (!d || !d.cars || !d.company || !d.texts) throw new Problem("The content file looks damaged. Open History to go back to an earlier version."); return d; };
 async function readFileAt(ref) {
   const r = await gh(`${repoPath()}/contents/${FILE}?ref=${encodeURIComponent(ref)}`, { accept: "application/vnd.github.raw+json" });
-  const d = JSON.parse(await r.text());
-  if (!d || !d.cars || !d.company || !d.texts) throw new Problem("The content file looks damaged. Open History to go back to an earlier version.");
-  return d;
+  return checkData(JSON.parse(await r.text()));
+}
+const b64utf8 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
+/* newest content together with its file id, so a normal save needs only ONE call to GitHub */
+async function loadFresh(ref) {
+  const r = await (await gh(`${repoPath()}/contents/${FILE}?ref=${encodeURIComponent(ref || S.branch)}`)).json();
+  S.sha = r.sha; S.data = r.content ? checkData(JSON.parse(b64utf8(r.content))) : await readFileAt(ref || S.branch);
+  return S.data;
 }
 async function blob(base64) { return (await (await gh(`${repoPath()}/git/blobs`, { json: { content: base64, encoding: "base64" } })).json()).sha; }
 const utf8b64 = s => { let b = ""; for (const x of new TextEncoder().encode(s)) b += String.fromCharCode(x); return btoa(b); };
+const done = (result, json) => { S.data = result; S.dirty = false; watchPublish(json); return result; };
 
-/* Take the newest version, apply the change, save everything as ONE commit.
-   If somebody saved at the same moment, try again on top of their version. */
+/* Apply the change on top of the newest version and save it.
+   Text only: one call (GitHub refuses it if somebody else saved first, then we retry on their version).
+   With photos: all files go in ONE commit, the photo uploads run side by side. */
 async function commit(message, change, files = {}) {
-  const shas = {};
-  for (const [path, b64] of Object.entries(files)) shas[path] = await blob(b64);
+  $("#busyText").textContent = "Saving to GitHub…";
+  return Object.keys(files).length ? gitCommit(message, change, files) : fastCommit(message, change);
+}
+async function fastCommit(message, change) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const draft = structuredClone(S.data), result = change(draft) || draft, json = JSON.stringify(result);
+    try {
+      const j = await (await gh(`${repoPath()}/contents/${FILE}`, { method: "PUT", json: { message, content: utf8b64(json), sha: S.sha, branch: S.branch } })).json();
+      S.sha = j.content.sha; S.head = j.commit.sha; S.tree = j.commit.tree?.sha || "";
+      return done(result, json);
+    } catch (e) {
+      if (e.message !== "conflict") throw e;
+      if (attempt === 3) throw new Problem("Someone else saved at the same time. Reload the page and try again.");
+      await loadFresh();
+    }
+  }
+}
+async function gitCommit(message, change, files) {
+  const shas = Object.fromEntries(await Promise.all(Object.entries(files).map(async ([path, b64]) => [path, await blob(b64)])));
   for (let attempt = 0; attempt < 4; attempt++) {
     const head = (await (await gh(`${repoPath()}/git/ref/heads/${S.branch}`)).json()).object.sha;
-    const base = (await (await gh(`${repoPath()}/git/commits/${head}`)).json()).tree.sha;
-    const data = await readFileAt(head);
-    const result = change(data) || data;
-    const json = JSON.stringify(result, null, 1);
-    const tree = [{ path: FILE, mode: "100644", type: "blob", sha: await blob(utf8b64(json)) },
-      ...Object.entries(shas).map(([path, sha]) => ({ path, mode: "100644", type: "blob", sha }))];
-    const t = (await (await gh(`${repoPath()}/git/trees`, { json: { base_tree: base, tree } })).json()).sha;
+    if (head !== S.head || !S.tree) { await loadFresh(head); S.tree = (await (await gh(`${repoPath()}/git/commits/${head}`)).json()).tree.sha; }
+    const draft = structuredClone(S.data), result = change(draft) || draft, json = JSON.stringify(result), jsonSha = await blob(utf8b64(json));
+    const tree = [{ path: FILE, mode: "100644", type: "blob", sha: jsonSha }, ...Object.entries(shas).map(([path, sha]) => ({ path, mode: "100644", type: "blob", sha }))];
+    const t = (await (await gh(`${repoPath()}/git/trees`, { json: { base_tree: S.tree, tree } })).json()).sha;
     const c = (await (await gh(`${repoPath()}/git/commits`, { json: { message, tree: t, parents: [head] } })).json()).sha;
     try {
       await gh(`${repoPath()}/git/refs/heads/${S.branch}`, { method: "PATCH", json: { sha: c, force: false } });
-    } catch (e) { if (e.message === "conflict" && attempt < 3) continue; throw e.message === "conflict" ? new Problem("Someone else saved at the same time. Reload the page and try again.") : e; }
-    S.data = result; S.dirty = false; watchPublish(json);
-    return result;
+    } catch (e) { if (e.message === "conflict" && attempt < 3) { S.head = ""; continue; } throw e.message === "conflict" ? new Problem("Someone else saved at the same time. Reload the page and try again.") : e; }
+    S.head = c; S.tree = t; S.sha = jsonSha;
+    return done(result, json);
   }
 }
 
@@ -160,7 +182,7 @@ async function shrink(file, max, needRatio) {
   c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
   const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
   let out = null;
-  for (const q of [.85, .72, .6]) { out = await new Promise(d => c.toBlob(d, "image/jpeg", q)); if (out && out.size < 700000) break; }
+  for (const q of [.82, .7, .6, .5]) { out = await new Promise(d => c.toBlob(d, "image/jpeg", q)); if (out && out.size < 450000) break; }
   if (!out) throw new Problem(`${file.name}: could not prepare this photo.`);
   const bytes = new Uint8Array(await out.arrayBuffer()); let s = ""; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
   return { b64: btoa(s), url: URL.createObjectURL(out) };
@@ -452,7 +474,7 @@ async function start(token, repo, remember) {
   if (!info.permissions?.push) throw new Problem("This key can read the repository but not change it. Give it \"Contents: Read and write\".");
   S.branch = info.default_branch; repoAdmin = info.permissions.admin === true;
   S.schema = await (await fetch("schema.json", { cache: "no-store" })).json();
-  S.data = await readFileAt(S.branch);
+  await loadFresh(S.branch);
   try { S.login = (await (await gh("/user")).json()).login || ""; } catch (e) { S.login = ""; }
   if (!S.login) S.login = S.owner;
   const same = u => u.login.toLowerCase() === S.login.toLowerCase(), rec = (S.data.admin?.users || []).find(same);
